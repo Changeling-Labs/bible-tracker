@@ -418,6 +418,75 @@ ok("range leaves 6 unread", rs2.read.Exodus[5] === false);
 range2.__bt.undoBulk();
 ok("range undo restores chapter 2", range2.state().read.Exodus[1] === false);
 
+// ---------- 7b. today's streams are mutually exclusive ----------
+section("today's streams");
+var WISDOM = ["Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon"];
+function readMapExcept(unread) {
+  var read = {};
+  SEED.books.forEach(function (b) {
+    read[b.name] = [];
+    for (var i = 1; i <= b.chapters; i++) read[b.name].push(!(unread[0] === b.name && unread[1] === i));
+  });
+  return read;
+}
+// Everything read except Psalm 150: it must be offered by exactly one stream,
+// and the Old Testament stream (which no longer owns the wisdom books) must
+// report itself complete rather than serving a Psalm.
+var oneLeft = boot({ read: readMapExcept(["Psalms", 150]), history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+var oneHtml = oneLeft.html("streamCard");
+eq("a leftover Psalm is offered once, not twice", (oneHtml.match(/Psalms 150/g) || []).length, 1);
+eq("only the wisdom stream is still open", (oneHtml.match(/Stream complete/g) || []).length, 2);
+// All wisdom read, nothing else: the OT stream must start at Genesis 1 (not
+// Job) and the wisdom stream retires itself instead of borrowing from OT.
+var wisdomOnly = {};
+SEED.books.forEach(function (b) { wisdomOnly[b.name] = new Array(b.chapters).fill(WISDOM.indexOf(b.name) !== -1); });
+var wBoot = boot({ read: wisdomOnly, history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+var wHtml = wBoot.html("streamCard");
+ok("OT stream starts at Genesis when wisdom is done", wHtml.indexOf("Genesis 1") !== -1);
+eq("wisdom stream retires instead of pulling another book", (wHtml.match(/Stream complete/g) || []).length, 1);
+ok("no wisdom book leaks into the OT stream", wHtml.indexOf("Job 1") === -1 && wHtml.indexOf("Psalms 1") === -1 && wHtml.indexOf("Proverbs 1") === -1);
+// Fresh tracker: the three lanes start at Genesis 1, Matthew 1 and Job 1.
+var freshStreams = boot(null).html("streamCard");
+ok("fresh OT stream starts at Genesis 1", freshStreams.indexOf("Genesis 1") !== -1);
+ok("fresh NT stream starts at Matthew 1", freshStreams.indexOf("Matthew 1") !== -1);
+ok("fresh wisdom stream starts at Job 1", freshStreams.indexOf("Job 1") !== -1);
+
+// The finish-by-date "today's portion" uses the same three streams: one
+// chapter from each in turn, rather than a run of chapters in Bible order.
+function planTarget(days) {
+  var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days);
+  var mm = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+}
+function portionNames(app) {
+  var out = [];
+  app.html("planCard").replace(/data-portion-book="([^"]+)" data-portion-ch="(\d+)"/g, function (m, b, c) {
+    out.push(b + " " + c); return m;
+  });
+  return out.join(", ");
+}
+function portionBoot(read, days) {
+  return boot({ read: read, history: [], translation: "NKJV", plan: { target: planTarget(days) }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+}
+var allUnread = {};
+SEED.books.forEach(function (b) { allUnread[b.name] = new Array(b.chapters).fill(false); });
+// 1,189 chapters over 300 days = 4/day -> OT, NT, wisdom, then OT again.
+var pFresh = portionBoot(allUnread, 300);
+eq("portion interleaves the three streams", portionNames(pFresh), "Genesis 1, Matthew 1, Job 1, Genesis 2");
+// Wisdom finished: it drops out and the other two share the four slots.
+var pWisdom = portionBoot(wisdomOnly, 300);
+eq("finished stream drops out of the portion", portionNames(pWisdom), "Genesis 1, Matthew 1, Genesis 2, Matthew 2");
+// OT-proper finished: only NT and wisdom remain.
+var noOt = {}, otNames = {};
+SEED.books.forEach(function (b) {
+  if (b.testament === "Old Testament" && WISDOM.indexOf(b.name) === -1) otNames[b.name] = true;
+});
+SEED.books.forEach(function (b) { noOt[b.name] = new Array(b.chapters).fill(!!otNames[b.name]); });
+eq("portion skips a completed OT stream", portionNames(portionBoot(noOt, 100)), "Matthew 1, Job 1, Matthew 2, Job 2, Matthew 3, Job 3");
+// One chapter left: the portion is just that chapter.
+var pOne = boot({ read: readMapExcept(["Psalms", 150]), history: [], translation: "NKJV", plan: { target: planTarget(300) }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+eq("a lone leftover is the whole portion", portionNames(pOne), "Psalms 150");
+
 // ---------- 8. cloud sync (mocked) ----------
 // A minimal stand-in for the Supabase client: just enough auth + table
 // chaining for syncNow / sendMagicLink / verifyEmailCode to run for real.

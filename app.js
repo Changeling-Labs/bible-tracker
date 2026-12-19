@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.7";
+  var APP_VERSION = "1.1.8";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -537,16 +537,46 @@
       return bookStats(b.name).pct - bookStats(a.name).pct;
     });
   }
-  function unreadList(testament, onlyBooks) {
-    var out = [];
+  // The three daily streams, in display order. Each owns a mutually exclusive
+  // pool: the wisdom books are not part of the Old Testament stream, so no
+  // chapter is ever offered by two streams at once.
+  function streamPools() {
+    var ot = [], nt = [];
     SEED.books.forEach(function (b) {
-      if (testament && b.testament !== testament) return;
-      if (onlyBooks && onlyBooks.indexOf(b.name) === -1) return;
-      var arr = state.read[b.name];
+      if (b.testament !== "Old Testament") nt.push(b.name);
+      else if (WISDOM_BOOKS.indexOf(b.name) === -1) ot.push(b.name);
+    });
+    return [
+      { name: "Old Testament", sub: "Law, history, prophets", pool: ot },
+      { name: "New Testament", sub: "Gospels, letters, Revelation", pool: nt },
+      { name: "Psalms & Wisdom", sub: "Job · Psalms · Proverbs · Ecclesiastes · Song", pool: WISDOM_BOOKS }
+    ];
+  }
+  // Unread chapters of one stream's pool, in that stream's reading order.
+  function streamQueue(pool) {
+    var out = [];
+    pool.forEach(function (name) {
+      var arr = state.read[name];
+      if (!arr) return;
       for (var i = 0; i < arr.length; i++) {
-        if (!arr[i]) out.push({ book: b.name, chapter: i + 1 });
+        if (!arr[i]) out.push({ book: name, chapter: i + 1 });
       }
     });
+    return out;
+  }
+  // Today's portion: one chapter at a time from each open stream in turn,
+  // cycling until the day's quota is filled. An exhausted stream drops out
+  // and the remaining streams take the spare slots.
+  function streamPortion(perDay) {
+    var queues = streamPools().map(function (s) { return streamQueue(s.pool); });
+    var taken = queues.map(function () { return 0; });
+    var out = [], added = true;
+    while (out.length < perDay && added) {
+      added = false;
+      for (var i = 0; i < queues.length && out.length < perDay; i++) {
+        if (taken[i] < queues[i].length) { out.push(queues[i][taken[i]++]); added = true; }
+      }
+    }
     return out;
   }
   function firstUnreadIn(bookNames) {
@@ -961,7 +991,7 @@
       html += pace >= perDay
         ? '<p><span class="plan-track">On track — your 7-day pace is ' + paceTxt + "/day ✓</span></p>"
         : '<p><span class="plan-track behind">Behind pace — your 7-day average is ' + paceTxt + "/day</span></p>";
-      var portion = unreadList(null, null).slice(0, perDay);
+      var portion = streamPortion(perDay);
       var shown = portion.slice(0, 30);
       html += '<ul class="portion-list">' + shown.map(function (p) {
         return '<li><input type="checkbox" data-portion-book="' + esc(p.book) + '" data-portion-ch="' + p.chapter + '"' +
@@ -970,8 +1000,8 @@
           '<a class="link-btn" href="' + chapterUrl(p.book, p.chapter) + '" target="_blank" rel="noopener">Open ↗</a></li>';
       }).join("") + "</ul>";
       html += portion.length > shown.length
-        ? '<p class="plan-sub">Today\'s portion is ' + portion.length + " chapters — showing the first " + shown.length + " in Bible order.</p>"
-        : '<p class="plan-sub">Today\'s portion in Bible order — checking one marks it read.</p>';
+        ? '<p class="plan-sub">Today\'s portion is ' + portion.length + " chapters — showing the first " + shown.length + " by stream.</p>"
+        : '<p class="plan-sub">Today\'s portion — one chapter from each open stream in turn. Checking one marks it read.</p>';
     }
     el.innerHTML = html;
     var di = $("planDate");
@@ -987,15 +1017,10 @@
   function renderStreams() {
     var el = $("streamCard");
     if (!el) return;
-    var ot = [], nt = [];
-    SEED.books.forEach(function (b) {
-      (b.testament === "Old Testament" ? ot : nt).push(b.name);
+    var streams = streamPools().map(function (s) {
+      s.next = firstUnreadIn(s.pool);
+      return s;
     });
-    var streams = [
-      { name: "Old Testament", sub: "Law, history, poetry, prophets", next: firstUnreadIn(ot) },
-      { name: "New Testament", sub: "Gospels, letters, Revelation", next: firstUnreadIn(nt) },
-      { name: "Psalms & Wisdom", sub: "Job · Psalms · Proverbs · Ecclesiastes · Song", next: firstUnreadIn(WISDOM_BOOKS) }
-    ];
     el.innerHTML = "<h2>Today's streams</h2>" +
       '<p class="plan-sub">One chapter from each stream — a balanced daily diet.</p>' +
       streams.map(function (s, i) {
