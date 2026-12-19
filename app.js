@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.8";
+  var APP_VERSION = "1.1.9";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -507,25 +507,6 @@
     });
     return { read: read, total: total, pct: total ? read / total : 0 };
   }
-  function firstUnreadCanonical() {
-    for (var i = 0; i < SEED.books.length; i++) {
-      var s = bookStats(SEED.books[i].name);
-      if (s.next !== -1) return { book: SEED.books[i].name, chapter: s.next };
-    }
-    return null;
-  }
-  // "Up next": follow the most recently worked-on in-progress book rather than
-  // the first gap in Bible order, so a partially-read book from months ago
-  // (e.g. Psalms 135) doesn't hijack the hero while you're actively reading
-  // something else. Falls back to the first unread chapter in Bible order.
-  function nextUp() {
-    var resume = inProgressBooks();
-    if (resume.length) {
-      var s = bookStats(resume[0].name);
-      if (s.next !== -1) return { book: resume[0].name, chapter: s.next };
-    }
-    return firstUnreadCanonical();
-  }
   function inProgressBooks() {
     return SEED.books.filter(function (b) {
       var s = bookStats(b.name);
@@ -829,40 +810,75 @@
 
   function renderHero() {
     var el = $("heroSection");
-    var next = nextUp();
-    if (!next) {
+    var all = totals(null);
+    if (all.read === all.total) {
       el.innerHTML =
         '<div class="hero-eyebrow">Finished</div>' +
         '<h2 class="hero-title">You read the whole Bible 🎉</h2>' +
-        '<p class="hero-sub">All 1,189 chapters complete. Amazing. Start again, or revisit a favorite book below.</p>';
+        '<p class="hero-sub">All ' + all.total.toLocaleString() + " chapters complete. Amazing. Start again, or revisit a favorite book below.</p>";
       return;
     }
-    var resume = inProgressBooks().slice(0, 6);
-    var chips = resume.map(function (b) {
+    var fresh = all.read === 0;
+    // "Up next" is the three streams: the next chapter from the Old Testament,
+    // the New Testament and Psalms & Wisdom — the same picks as the daily
+    // portion, shown at the top so there is one answer to "what's next".
+    var streams = streamPools().map(function (s) {
+      s.next = firstUnreadIn(s.pool);
+      return s;
+    });
+    // The book most recently read from, while it's still in progress: its
+    // stream row is marked "continuing" so you can see at a glance which
+    // chapter carries on from what you just read.
+    var resume = inProgressBooks();
+    var last = resume.length ? resume[0] : null;
+    var lastNext = last ? bookStats(last.name).next : -1;
+    var rows = streams.map(function (s, i) {
+      var current = !!(s.next && last && s.next.book === last.name && s.next.chapter === lastNext);
+      var body;
+      if (s.next) {
+        body = '<span class="stream-next">' + esc(s.next.book) + " " + s.next.chapter + "</span>" +
+          (current ? '<span class="stream-flag" title="The book you were last reading">continuing</span>' : "") +
+          '<span class="stream-actions">' +
+          '<button class="btn primary small" id="heroMark' + i + '">Mark read ✓</button>' +
+          '<a class="btn ghost small" href="' + chapterUrl(s.next.book, s.next.chapter) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
+          "</span>";
+      } else {
+        body = '<span class="stream-next done">✓ Stream complete</span>';
+      }
+      return '<div class="stream-row' + (current ? " current" : "") + '">' +
+        '<div class="stream-name">' + esc(s.name) + "<small>" + esc(s.sub) + "</small></div>" +
+        body + "</div>";
+    }).join("");
+    // Recently read: up to three started-but-unfinished books, most recent
+    // first. The chapter shown is the next one to pick up in that book.
+    var chips = resume.slice(0, 3).map(function (b) {
       var s = bookStats(b.name);
       var when = state.bookLast[b.name];
       return '<button class="resume-chip" data-resume="' + esc(b.name) + '"' +
-        ' title="' + esc(b.name) + (when ? " — last marked read " + relTime(when) : "") + '">' +
-        esc(b.name) + " " + s.next + " <small>" + fmtPct(s.pct) + "</small>" +
-        (when ? " <small>" + relTime(when) + "</small>" : "") + "</button>";
+        ' title="Pick up ' + esc(b.name) + " at chapter " + s.next +
+        (when ? " — last read " + relTime(when) : "") + '">' +
+        esc(b.name) + " " + s.next + " <small>· next" +
+        (when ? " · " + relTime(when) : "") + "</small></button>";
     }).join("");
-    // Nothing logged yet — a brand-new (or freshly reset) tracker. Say what this
-    // is and how progress is kept, instead of a bare "Up next Genesis 1".
-    var all = totals(null);
-    var fresh = all.read === 0;
+    // Nothing logged yet — a brand-new (or freshly reset) tracker. Say what
+    // this is and how progress is kept instead of just listing three chapters.
     el.innerHTML =
       '<div class="hero-eyebrow">' + (fresh ? "Start here" : "Up next") + "</div>" +
-      '<h2 class="hero-title">' + esc(next.book) + " " + next.chapter + "</h2>" +
       '<p class="hero-sub">' + (fresh
-        ? "Nothing marked read yet — 0 of " + all.total.toLocaleString() + " chapters. Tick them off as you read; " +
+        ? "Nothing marked read yet — 0 of " + all.total.toLocaleString() + " chapters. Here's where each stream starts — tick chapters off as you read; " +
           "progress saves in this browser, and Export / Import moves it between devices."
-        : "First unread chapter in Bible order · " + esc(translation().name) + " on Bible.com") + "</p>" +
-      '<div class="hero-actions">' +
-        '<button class="btn primary" id="heroMark">Mark as read ✓</button>' +
-        '<a class="btn ghost" href="' + chapterUrl(next.book, next.chapter) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
-      "</div>" +
-      (chips ? '<div class="resume-row">' + chips + "</div>" : "");
-    $("heroMark").addEventListener("click", function () { logAndToggle(next.book, next.chapter, true); });
+        : "The next chapter in each stream — read whichever you'd like next.") + "</p>" +
+      '<div class="hero-streams">' + rows + "</div>" +
+      (chips
+        ? '<div class="resume-block"><div class="resume-label">Recently read <span>pick up where you left off</span></div>' +
+          '<div class="resume-row">' + chips + "</div></div>"
+        : "");
+    streams.forEach(function (s, i) {
+      var btn = $("heroMark" + i);
+      if (btn) btn.addEventListener("click", function () {
+        if (s.next) logAndToggle(s.next.book, s.next.chapter, true);
+      });
+    });
     el.querySelectorAll("[data-resume]").forEach(function (chip) {
       chip.addEventListener("click", function () {
         var name = chip.getAttribute("data-resume");
@@ -1011,30 +1027,6 @@
     el.querySelectorAll("[data-portion-book]").forEach(function (cb) {
       cb.addEventListener("change", function () {
         logAndToggle(cb.getAttribute("data-portion-book"), parseInt(cb.getAttribute("data-portion-ch"), 10), cb.checked);
-      });
-    });
-  }
-  function renderStreams() {
-    var el = $("streamCard");
-    if (!el) return;
-    var streams = streamPools().map(function (s) {
-      s.next = firstUnreadIn(s.pool);
-      return s;
-    });
-    el.innerHTML = "<h2>Today's streams</h2>" +
-      '<p class="plan-sub">One chapter from each stream — a balanced daily diet.</p>' +
-      streams.map(function (s, i) {
-        var body = s.next
-          ? '<span class="stream-next">' + esc(s.next.book) + " " + s.next.chapter + "</span>" +
-            '<a class="link-btn" href="' + chapterUrl(s.next.book, s.next.chapter) + '" target="_blank" rel="noopener">Open ↗</a>' +
-            '<button class="btn primary small" data-stream="' + i + '">Mark read ✓</button>'
-          : '<span class="stream-next">✓ Stream complete</span>';
-        return '<div class="stream-row"><div class="stream-name">' + s.name + "<small>" + s.sub + "</small></div>" + body + "</div>";
-      }).join("");
-    el.querySelectorAll("[data-stream]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var s = streams[parseInt(btn.getAttribute("data-stream"), 10)];
-        if (s.next) logAndToggle(s.next.book, s.next.chapter, true);
       });
     });
   }
@@ -1275,7 +1267,6 @@
     renderHero();
     renderDashboard();
     renderPlan();
-    renderStreams();
     renderGenres();
     renderRecent();
     renderBooks();

@@ -45,11 +45,14 @@ regardless.
 
 ## What's inside
 
-- **Up-next hero** — first unread chapter in Bible order, with one-click
-  "Mark as read" and a deep link to read it on Bible.com. Plus resume chips
-  for every in-progress book, most recently read first. On a brand-new (or
-  freshly reset) tracker the hero instead explains that nothing is marked
-  read yet and where progress lives.
+- **Up-next hero** — the next chapter from each of three exclusive streams:
+  Old Testament (Law, history, prophets), New Testament, and Psalms & Wisdom.
+  Each has a one-click "Mark read" and a Bible.com link; whichever stream you
+  were last reading is flagged "continuing", and a finished stream shows
+  "Stream complete". Underneath, a **Recently read** row of up to three
+  in-progress books shows the next chapter to pick up where you left off.
+  On a brand-new (or freshly reset) tracker the hero explains that nothing is
+  marked read yet and where progress lives.
 - **Dashboard** — overall % ring, OT / NT progress bars, books finished,
   day streak, chapters this week, and a finish-date estimate from your
   7-day pace.
@@ -62,9 +65,7 @@ regardless.
   app is open).
 - **Finish-by-date plan** — pick a target date for a daily chapters/day
   number, an on-track/behind verdict from your 7-day pace, and a checkable
-  "today's portion" list.
-- **Today's streams** — one next-chapter each from Old Testament,
-  New Testament, and Psalms & Wisdom.
+  "today's portion" list drawn one chapter at a time from each open stream.
 - **Progress by genre** — 12 bars (Pentateuch → Minor Prophets → Gospels →
   Prison letters…) from the spreadsheet's own classifications.
 - **Chapter notes & stars** — per-book ✎ Notes panels; noted chapters get

@@ -269,6 +269,11 @@ eq("overall progress", fresh.text("overallPct"), "0%");
 eq("books finished", fresh.text("booksDone"), "0 / 66");
 ok("hero welcomes a new reader", fresh.html("heroSection").indexOf("Start here") !== -1);
 ok("hero states the empty totals", fresh.html("heroSection").indexOf("0 of 1,189") !== -1);
+ok("hero lists each stream's starting chapter", ["Genesis 1", "Matthew 1", "Job 1"].every(function (t) {
+  return fresh.html("heroSection").indexOf(t) !== -1;
+}));
+ok("the separate Today's streams card is gone", read("index.html").indexOf("streamCard") === -1);
+ok("no recently-read block before anything is read", fresh.html("heroSection").indexOf("Recently read") === -1);
 ok("no chapter rendered as read", fresh.html("bookGrid").indexOf("chapter read") === -1);
 ok("nothing written to the store yet", fresh.state() === null);
 ok("backup hint for a new reader", fresh.text("backupStatus").indexOf("Nothing logged yet") === 0, fresh.text("backupStatus"));
@@ -276,7 +281,7 @@ ok("backup hint for a new reader", fresh.text("backupStatus").indexOf("Nothing l
 // ---------- 4. logging writes the permanent tallies ----------
 section("logging a chapter");
 var markErr = null;
-try { fresh.click("heroMark"); } catch (e) { markErr = e.message; }
+try { fresh.click("heroMark0"); } catch (e) { markErr = e.message; }
 ok("hero offers a chapter to mark", !markErr, markErr);
 if (!markErr) {
   var logged = fresh.state();
@@ -287,6 +292,8 @@ if (!markErr) {
   ok("book recency recorded", typeof logged.bookLast.Genesis === "number" && logged.bookLast.Genesis > 0);
   eq("streak starts at one day", fresh.text("streak"), "1 day");
   ok("hero follows the read", fresh.html("heroSection").indexOf("Genesis 2") !== -1, fresh.html("heroSection").slice(0, 80));
+  eq("the stream just read from is flagged continuing", (fresh.html("heroSection").match(/stream-flag/g) || []).length, 1);
+  ok("recently read shows the book just started", fresh.html("heroSection").indexOf('data-resume="Genesis"') !== -1);
 }
 
 // ---------- 5. stores from older versions still load ----------
@@ -314,7 +321,7 @@ eq("progress preserved", legacy.text("chaptersRead"), "4");
 ok("translation preserved", legacy.html("translationSelect").indexOf('value="ESV" selected') !== -1, legacy.html("translationSelect").slice(0, 80));
 eq("streak rebuilt from the old event log", legacy.text("streak"), "2 days");
 ok("notes preserved", legacy.html("bookGrid").indexOf("Notes (1)") !== -1, legacy.html("bookGrid").indexOf("Notes") === -1 ? "notes button not rendered" : "");
-legacy.click("heroMark"); // any save writes the derived tallies
+legacy.click("heroMark0"); // any save writes the derived tallies
 var legacySave = legacy.state();
 eq("tallies derived on save", Object.keys(legacySave.days).length, 2);
 ok("today's counts derived", legacySave.days[localDayKey(Date.now())] >= 3, JSON.stringify(legacySave.days));
@@ -330,7 +337,7 @@ ok("heatmap keeps the early weeks", busy.text("recentHint").indexOf(DAYS + " rea
 var emptyCells = (busy.html("streakBlock").match(/day-cell l0/g) || []).length;
 ok("only the pre-reading days are blank (" + emptyCells + ")", emptyCells <= 7, "a 26-week grid is 182 cells");
 var busyErr = null;
-try { busy.click("heroMark"); } catch (e) { busyErr = e.message; }
+try { busy.click("heroMark0"); } catch (e) { busyErr = e.message; }
 ok("chapter marked after the cap", !busyErr, busyErr); // marking trims the event log — the tallies must survive
 if (!busyErr) {
   var busySave = busy.state();
@@ -418,8 +425,8 @@ ok("range leaves 6 unread", rs2.read.Exodus[5] === false);
 range2.__bt.undoBulk();
 ok("range undo restores chapter 2", range2.state().read.Exodus[1] === false);
 
-// ---------- 7b. today's streams are mutually exclusive ----------
-section("today's streams");
+// ---------- 7b. hero streams are mutually exclusive ----------
+section("up-next streams");
 var WISDOM = ["Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon"];
 function readMapExcept(unread) {
   var read = {};
@@ -433,23 +440,51 @@ function readMapExcept(unread) {
 // and the Old Testament stream (which no longer owns the wisdom books) must
 // report itself complete rather than serving a Psalm.
 var oneLeft = boot({ read: readMapExcept(["Psalms", 150]), history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
-var oneHtml = oneLeft.html("streamCard");
-eq("a leftover Psalm is offered once, not twice", (oneHtml.match(/Psalms 150/g) || []).length, 1);
+var oneHtml = oneLeft.html("heroSection");
+eq("a leftover Psalm is offered by one stream, not two", (oneHtml.match(/stream-next">Psalms 150/g) || []).length, 1);
 eq("only the wisdom stream is still open", (oneHtml.match(/Stream complete/g) || []).length, 2);
 // All wisdom read, nothing else: the OT stream must start at Genesis 1 (not
 // Job) and the wisdom stream retires itself instead of borrowing from OT.
 var wisdomOnly = {};
 SEED.books.forEach(function (b) { wisdomOnly[b.name] = new Array(b.chapters).fill(WISDOM.indexOf(b.name) !== -1); });
 var wBoot = boot({ read: wisdomOnly, history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
-var wHtml = wBoot.html("streamCard");
+var wHtml = wBoot.html("heroSection");
 ok("OT stream starts at Genesis when wisdom is done", wHtml.indexOf("Genesis 1") !== -1);
 eq("wisdom stream retires instead of pulling another book", (wHtml.match(/Stream complete/g) || []).length, 1);
 ok("no wisdom book leaks into the OT stream", wHtml.indexOf("Job 1") === -1 && wHtml.indexOf("Psalms 1") === -1 && wHtml.indexOf("Proverbs 1") === -1);
 // Fresh tracker: the three lanes start at Genesis 1, Matthew 1 and Job 1.
-var freshStreams = boot(null).html("streamCard");
+var freshStreams = boot(null).html("heroSection");
 ok("fresh OT stream starts at Genesis 1", freshStreams.indexOf("Genesis 1") !== -1);
 ok("fresh NT stream starts at Matthew 1", freshStreams.indexOf("Matthew 1") !== -1);
 ok("fresh wisdom stream starts at Job 1", freshStreams.indexOf("Job 1") !== -1);
+// Mid-book: the stream you were last reading is flagged "continuing" and the
+// other two streams stay visible beside it.
+var midMatt = {};
+SEED.books.forEach(function (b) { midMatt[b.name] = new Array(b.chapters).fill(false); });
+for (var mc = 0; mc < 7; mc++) midMatt.Matthew[mc] = true;
+var mBoot = boot({ read: midMatt, history: [], bookLast: { Matthew: Date.now() }, translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+var mHtml = mBoot.html("heroSection");
+ok("NT stream picks up at Matthew 8", mHtml.indexOf("Matthew 8") !== -1);
+eq("exactly one stream is flagged continuing", (mHtml.match(/stream-flag/g) || []).length, 1);
+ok("continuing flag sits on the New Testament row", /stream-row current"><div class="stream-name">New Testament/.test(mHtml), mHtml.slice(0, 200));
+ok("the other two streams are still suggested", mHtml.indexOf("Genesis 1") !== -1 && mHtml.indexOf("Job 1") !== -1);
+// Recently read: at most three in-progress books, newest first, with a label
+// saying what the chips are for.
+var fiveRead = {}, fiveLast = {};
+SEED.books.forEach(function (b) { fiveRead[b.name] = new Array(b.chapters).fill(false); });
+["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy"].forEach(function (n, i) {
+  fiveRead[n][0] = true;
+  fiveLast[n] = Date.now() - i * 3600e3;
+});
+var fiveBoot = boot({ read: fiveRead, history: [], bookLast: fiveLast, translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+var fHtml = fiveBoot.html("heroSection");
+eq("recently read shows at most three books", (fHtml.match(/data-resume=/g) || []).length, 3);
+ok("most recently read books come first",
+  fHtml.indexOf('data-resume="Genesis"') !== -1 &&
+  fHtml.indexOf('data-resume="Genesis"') < fHtml.indexOf('data-resume="Exodus"') &&
+  fHtml.indexOf('data-resume="Exodus"') < fHtml.indexOf('data-resume="Leviticus"'));
+ok("older in-progress books stay out of the chips", fHtml.indexOf('data-resume="Deuteronomy"') === -1 && fHtml.indexOf('data-resume="Numbers"') === -1);
+ok("chips are labelled with what they are", fHtml.indexOf("Recently read") !== -1 && fHtml.indexOf("pick up where you left off") !== -1 && fHtml.indexOf("next") !== -1);
 
 // The finish-by-date "today's portion" uses the same three streams: one
 // chapter from each in turn, rather than a run of chapters in Bible order.
