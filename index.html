@@ -206,9 +206,10 @@
 <footer>
   <p>Progress is saved in this browser automatically. Use Export to back it up. Chapter links open on Bible.com in your chosen translation.</p>
   <p class="storage-status" id="storageStatus"></p>
-  <!-- Absolute URL: the deployed app sits at /bible-tracker/, so ../privacy.html only
+  <!-- Absolute URLs: the deployed app sits at /bible-tracker/, so ../privacy.html only
        resolves on the live site — localhost and file:// need the full address. -->
-  <p><a href="https://edmundashdown.github.io/privacy.html" style="color: var(--accent);">Privacy Policy</a></p>
+  <p><a href="https://changelinglabs.com/privacy.html" style="color: var(--accent);">Privacy Policy</a></p>
+  <p><a href="https://changelinglabs.com/" style="color: var(--accent);">More free, local-first apps from Changeling Labs</a></p>
 </footer>
 
 <script src="vendor/supabase.js"></script>
@@ -243,6 +244,20 @@
       }).catch(function () {});
     });
   }
+</script>
+
+<script>
+  // Cookieless, aggregate analytics on the production domain only.
+  (function () {
+    var host = location.hostname;
+    if (host !== 'changelinglabs.com' && host !== 'www.changelinglabs.com') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://changelinglabs.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"allow_local":false}');
+    document.head.appendChild(s);
+  })();
 </script>
 </body>
 </html>
