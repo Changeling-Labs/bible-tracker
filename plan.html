@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bible in a year plan — a free 365-day reading checklist | Bible Tracker</title>
+<meta name="description" content="A free Bible-in-a-year reading plan: 3–4 chapters a day from Genesis to Revelation, a tick box for every day, and progress saved in your browser. No account." />
+<meta name="theme-color" content="#0e1117" />
+<link rel="canonical" href="https://changelinglabs.com/bible-tracker/plan.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bible in a year plan — a free 365-day reading checklist" />
+<meta property="og:description" content="3–4 chapters a day from Genesis to Revelation, a tick box for every day, and progress saved in your browser. No account." />
+<meta property="og:url" content="https://changelinglabs.com/bible-tracker/plan.html" />
+<meta property="og:image" content="https://changelinglabs.com/icons/lockup.png" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://changelinglabs.com/bible-tracker/plan.html",
+      "url": "https://changelinglabs.com/bible-tracker/plan.html",
+      "name": "Bible in a year plan — a free 365-day reading checklist",
+      "description": "A free Bible-in-a-year reading plan: 3–4 chapters a day from Genesis to Revelation, a tick box for every day, and progress saved in your browser. No account.",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": "Changeling Labs", "url": "https://changelinglabs.com/" },
+      "publisher": { "@type": "Organization", "name": "Changeling Labs", "url": "https://changelinglabs.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many chapters a day is the Bible-in-a-year plan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "About 3 to 4. The Bible has 1,189 chapters; this plan reads them in order over 365 days — 271 days of 3 chapters and 94 days of 4, roughly 10 to 15 minutes of reading a day." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the plan remember my progress?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, in this browser only. Your ticks are saved in the browser's local storage, nothing is sent anywhere, and there is no account. Clearing this site's data resets them." }
+        },
+        {
+          "@type": "Question",
+          "name": "What order is the plan in?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Straight through, Genesis to Revelation — the 66 books in their usual order, 1,189 chapters in all." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the same as the plan inside Bible Tracker?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is the same Bible. Bible Tracker adds a chapter grid for all 66 books, streaks, notes, 74 translations and a finish-by-date plan that paces you to any date you choose; this page is a plain standalone checklist." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  .brand-name { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.2px; }
+  #hero-title { max-width: 640px; text-wrap: balance; }
+  main a:not(.btn), footer a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible, .btn:focus-visible, .plan-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 10px; }
+  .fineprint { color: var(--muted); font-size: 0.84rem; margin: 0; }
+  .about-section { padding: 40px 0 0; }
+  .about-section h2 { margin: 0 0 10px; font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2px; }
+  .rule { width: 44px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 0 18px; }
+  .topbar, main, footer { max-width: 940px; }
+  .prose { color: var(--muted); }
+  .prose p { margin: 0 0 12px; }
+  ul.plain { margin: 14px 0 0; padding-left: 1.15em; display: grid; gap: 9px; color: var(--muted); }
+  ul.plain strong { color: var(--text); }
+  details { border: 1px solid var(--card-border); border-radius: var(--radius); background: rgba(26, 33, 48, 0.55); padding: 0 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 13px 0; font-weight: 600; color: var(--text); }
+  details[open] summary { padding-bottom: 6px; }
+  details p { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .cta-box { margin-top: 44px; border: 1px solid var(--card-border); border-radius: 18px; padding: 26px 24px; background: radial-gradient(600px 220px at 85% 0%, rgba(240, 182, 76, 0.18), transparent 60%), linear-gradient(180deg, #232c42, #171d2b); }
+  .cta-box h2 { margin: 0 0 4px; font-size: clamp(22px, 3.4vw, 30px); }
+  .cta-box .cta-row { margin: 10px 0 0; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--card-border); }
+  footer p { margin: 0 0 6px; }
+  .plan-progress { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: 18px 20px; border: 1px solid var(--card-border); border-radius: 16px; background: rgba(26, 33, 48, 0.55); }
+  .progress-copy { flex: 1 1 220px; }
+  .progress-title { margin: 0; font-weight: 700; }
+  .progress-next { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .progress-bar { flex: 1 1 180px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; min-width: 140px; }
+  .progress-bar > div { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #ffe2a8); transition: width 0.25s ease; }
+  .btn[disabled] { opacity: 0.45; cursor: default; pointer-events: none; }
+  .btn.small { padding: 8px 14px; font-size: 0.82rem; }
+  .plan-month { margin-top: 28px; }
+  .plan-month h3 { margin: 0; font-size: 19px; }
+  .plan-month h3 span { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 8px; }
+  .plan-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 8px; margin-top: 12px; }
+  .plan-day { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid var(--card-border); border-radius: 10px; background: rgba(26, 33, 48, 0.55); cursor: pointer; font-size: 0.92rem; }
+  .plan-day:hover { border-color: var(--accent); }
+  .plan-day input { width: 18px; height: 18px; flex: none; accent-color: var(--read); cursor: pointer; }
+  .plan-day .day-num { flex: none; min-width: 52px; color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+  .plan-day .day-read { color: var(--text); }
+  .plan-day.done { opacity: 0.72; }
+  .plan-day.done .day-read { text-decoration: line-through; }
+  .plan-day.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .btn, .progress-bar > div { transition: none; } }
+  @media print {
+    body { background: #fff; color: #000; }
+    .topbar, .plan-progress, .cta-row, .cta-box, footer, .fineprint { display: none; }
+    .plan-month h3, .plan-day .day-read, .plan-day .day-num { color: #000; }
+    .plan-day { background: none; border-color: #bbb; break-inside: avoid; }
+    .plan-days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <div>
+      <p class="brand-name">Bible Tracker</p>
+      <p class="subtitle">Read through the whole Bible, one chapter at a time</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <a class="btn primary" href="./">Open Bible Tracker</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-eyebrow">Free · 365 days · No account</p>
+    <h1 class="hero-title" id="hero-title">Read the whole Bible in a year — one tick at a time.</h1>
+    <p class="hero-sub">A simple plan for all 66 books: 3–4 chapters a day, in order from Genesis to Revelation. Tick each day as you finish; this page remembers your place in this browser.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="./">Track it in Bible Tracker</a>
+      <a class="btn ghost" href="#plan">Jump to the plan</a>
+    </div>
+    <p class="fineprint">No sign-up · Progress stays in this browser only · Works offline once opened</p>
+  </section>
+
+  <section class="plan-progress" id="progress" aria-label="Your progress">
+    <div class="progress-copy">
+      <p class="progress-title" id="progressTitle">0 of 365 days done</p>
+      <p class="progress-next" id="progressNext">Next up · Day 1 — Genesis 1–3</p>
+    </div>
+    <div class="progress-bar" id="progressBar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0"><div id="progressFill"></div></div>
+    <button type="button" class="btn ghost small" id="resetBtn">Clear ticks</button>
+  </section>
+
+  <section class="about-section" aria-labelledby="how-title">
+    <h2 id="how-title">How this plan works</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="prose">
+      <p>This is the whole Bible in 365 readings: the 66 books in their usual order, Genesis 1 on Day 1 and Revelation 22 on Day 365. Most days are three chapters; 94 days are four, spread evenly so the pace stays steady (about ten to fifteen minutes a day).</p>
+      <ul class="plain">
+        <li><strong>Tick as you go.</strong> Each tick is saved in this browser straight away — close the page and come back, your place is kept.</li>
+        <li><strong>Nothing leaves your device.</strong> The ticks live in this browser's local storage. No account, no email, no server copy; clearing this site's data clears them.</li>
+        <li><strong>Want more than a checklist?</strong> <a href="./">Bible Tracker</a> has chapter grids for every book, streaks, notes, 74 translations and a finish-by-date plan that paces you to any date you pick.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="plan-title" id="plan">
+    <h2 id="plan-title">The plan</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="prose">Twelve groups of days, one per calendar month if you start on 1 January. Each day is a tick box and its reading.</p>
+  <section class="plan-month" aria-labelledby="month-1">
+    <h3 id="month-1">Month 1 <span>Days 1–31</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="1"><input type="checkbox" class="plan-check" data-day="1" /><span class="day-num">Day 1</span><span class="day-read">Genesis 1–3</span></label>
+      <label class="plan-day" data-day="2"><input type="checkbox" class="plan-check" data-day="2" /><span class="day-num">Day 2</span><span class="day-read">Genesis 4–6</span></label>
+      <label class="plan-day" data-day="3"><input type="checkbox" class="plan-check" data-day="3" /><span class="day-num">Day 3</span><span class="day-read">Genesis 7–9</span></label>
+      <label class="plan-day" data-day="4"><input type="checkbox" class="plan-check" data-day="4" /><span class="day-num">Day 4</span><span class="day-read">Genesis 10–13</span></label>
+      <label class="plan-day" data-day="5"><input type="checkbox" class="plan-check" data-day="5" /><span class="day-num">Day 5</span><span class="day-read">Genesis 14–16</span></label>
+      <label class="plan-day" data-day="6"><input type="checkbox" class="plan-check" data-day="6" /><span class="day-num">Day 6</span><span class="day-read">Genesis 17–19</span></label>
+      <label class="plan-day" data-day="7"><input type="checkbox" class="plan-check" data-day="7" /><span class="day-num">Day 7</span><span class="day-read">Genesis 20–22</span></label>
+      <label class="plan-day" data-day="8"><input type="checkbox" class="plan-check" data-day="8" /><span class="day-num">Day 8</span><span class="day-read">Genesis 23–26</span></label>
+      <label class="plan-day" data-day="9"><input type="checkbox" class="plan-check" data-day="9" /><span class="day-num">Day 9</span><span class="day-read">Genesis 27–29</span></label>
+      <label class="plan-day" data-day="10"><input type="checkbox" class="plan-check" data-day="10" /><span class="day-num">Day 10</span><span class="day-read">Genesis 30–32</span></label>
+      <label class="plan-day" data-day="11"><input type="checkbox" class="plan-check" data-day="11" /><span class="day-num">Day 11</span><span class="day-read">Genesis 33–35</span></label>
+      <label class="plan-day" data-day="12"><input type="checkbox" class="plan-check" data-day="12" /><span class="day-num">Day 12</span><span class="day-read">Genesis 36–39</span></label>
+      <label class="plan-day" data-day="13"><input type="checkbox" class="plan-check" data-day="13" /><span class="day-num">Day 13</span><span class="day-read">Genesis 40–42</span></label>
+      <label class="plan-day" data-day="14"><input type="checkbox" class="plan-check" data-day="14" /><span class="day-num">Day 14</span><span class="day-read">Genesis 43–45</span></label>
+      <label class="plan-day" data-day="15"><input type="checkbox" class="plan-check" data-day="15" /><span class="day-num">Day 15</span><span class="day-read">Genesis 46–48</span></label>
+      <label class="plan-day" data-day="16"><input type="checkbox" class="plan-check" data-day="16" /><span class="day-num">Day 16</span><span class="day-read">Genesis 49–50; Exodus 1–2</span></label>
+      <label class="plan-day" data-day="17"><input type="checkbox" class="plan-check" data-day="17" /><span class="day-num">Day 17</span><span class="day-read">Exodus 3–5</span></label>
+      <label class="plan-day" data-day="18"><input type="checkbox" class="plan-check" data-day="18" /><span class="day-num">Day 18</span><span class="day-read">Exodus 6–8</span></label>
+      <label class="plan-day" data-day="19"><input type="checkbox" class="plan-check" data-day="19" /><span class="day-num">Day 19</span><span class="day-read">Exodus 9–11</span></label>
+      <label class="plan-day" data-day="20"><input type="checkbox" class="plan-check" data-day="20" /><span class="day-num">Day 20</span><span class="day-read">Exodus 12–15</span></label>
+      <label class="plan-day" data-day="21"><input type="checkbox" class="plan-check" data-day="21" /><span class="day-num">Day 21</span><span class="day-read">Exodus 16–18</span></label>
+      <label class="plan-day" data-day="22"><input type="checkbox" class="plan-check" data-day="22" /><span class="day-num">Day 22</span><span class="day-read">Exodus 19–21</span></label>
+      <label class="plan-day" data-day="23"><input type="checkbox" class="plan-check" data-day="23" /><span class="day-num">Day 23</span><span class="day-read">Exodus 22–24</span></label>
+      <label class="plan-day" data-day="24"><input type="checkbox" class="plan-check" data-day="24" /><span class="day-num">Day 24</span><span class="day-read">Exodus 25–28</span></label>
+      <label class="plan-day" data-day="25"><input type="checkbox" class="plan-check" data-day="25" /><span class="day-num">Day 25</span><span class="day-read">Exodus 29–31</span></label>
+      <label class="plan-day" data-day="26"><input type="checkbox" class="plan-check" data-day="26" /><span class="day-num">Day 26</span><span class="day-read">Exodus 32–34</span></label>
+      <label class="plan-day" data-day="27"><input type="checkbox" class="plan-check" data-day="27" /><span class="day-num">Day 27</span><span class="day-read">Exodus 35–37</span></label>
+      <label class="plan-day" data-day="28"><input type="checkbox" class="plan-check" data-day="28" /><span class="day-num">Day 28</span><span class="day-read">Exodus 38–40; Leviticus 1</span></label>
+      <label class="plan-day" data-day="29"><input type="checkbox" class="plan-check" data-day="29" /><span class="day-num">Day 29</span><span class="day-read">Leviticus 2–4</span></label>
+      <label class="plan-day" data-day="30"><input type="checkbox" class="plan-check" data-day="30" /><span class="day-num">Day 30</span><span class="day-read">Leviticus 5–7</span></label>
+      <label class="plan-day" data-day="31"><input type="checkbox" class="plan-check" data-day="31" /><span class="day-num">Day 31</span><span class="day-read">Leviticus 8–10</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-2">
+    <h3 id="month-2">Month 2 <span>Days 32–59</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="32"><input type="checkbox" class="plan-check" data-day="32" /><span class="day-num">Day 32</span><span class="day-read">Leviticus 11–14</span></label>
+      <label class="plan-day" data-day="33"><input type="checkbox" class="plan-check" data-day="33" /><span class="day-num">Day 33</span><span class="day-read">Leviticus 15–17</span></label>
+      <label class="plan-day" data-day="34"><input type="checkbox" class="plan-check" data-day="34" /><span class="day-num">Day 34</span><span class="day-read">Leviticus 18–20</span></label>
+      <label class="plan-day" data-day="35"><input type="checkbox" class="plan-check" data-day="35" /><span class="day-num">Day 35</span><span class="day-read">Leviticus 21–24</span></label>
+      <label class="plan-day" data-day="36"><input type="checkbox" class="plan-check" data-day="36" /><span class="day-num">Day 36</span><span class="day-read">Leviticus 25–27</span></label>
+      <label class="plan-day" data-day="37"><input type="checkbox" class="plan-check" data-day="37" /><span class="day-num">Day 37</span><span class="day-read">Numbers 1–3</span></label>
+      <label class="plan-day" data-day="38"><input type="checkbox" class="plan-check" data-day="38" /><span class="day-num">Day 38</span><span class="day-read">Numbers 4–6</span></label>
+      <label class="plan-day" data-day="39"><input type="checkbox" class="plan-check" data-day="39" /><span class="day-num">Day 39</span><span class="day-read">Numbers 7–10</span></label>
+      <label class="plan-day" data-day="40"><input type="checkbox" class="plan-check" data-day="40" /><span class="day-num">Day 40</span><span class="day-read">Numbers 11–13</span></label>
+      <label class="plan-day" data-day="41"><input type="checkbox" class="plan-check" data-day="41" /><span class="day-num">Day 41</span><span class="day-read">Numbers 14–16</span></label>
+      <label class="plan-day" data-day="42"><input type="checkbox" class="plan-check" data-day="42" /><span class="day-num">Day 42</span><span class="day-read">Numbers 17–19</span></label>
+      <label class="plan-day" data-day="43"><input type="checkbox" class="plan-check" data-day="43" /><span class="day-num">Day 43</span><span class="day-read">Numbers 20–23</span></label>
+      <label class="plan-day" data-day="44"><input type="checkbox" class="plan-check" data-day="44" /><span class="day-num">Day 44</span><span class="day-read">Numbers 24–26</span></label>
+      <label class="plan-day" data-day="45"><input type="checkbox" class="plan-check" data-day="45" /><span class="day-num">Day 45</span><span class="day-read">Numbers 27–29</span></label>
+      <label class="plan-day" data-day="46"><input type="checkbox" class="plan-check" data-day="46" /><span class="day-num">Day 46</span><span class="day-read">Numbers 30–32</span></label>
+      <label class="plan-day" data-day="47"><input type="checkbox" class="plan-check" data-day="47" /><span class="day-num">Day 47</span><span class="day-read">Numbers 33–36</span></label>
+      <label class="plan-day" data-day="48"><input type="checkbox" class="plan-check" data-day="48" /><span class="day-num">Day 48</span><span class="day-read">Deuteronomy 1–3</span></label>
+      <label class="plan-day" data-day="49"><input type="checkbox" class="plan-check" data-day="49" /><span class="day-num">Day 49</span><span class="day-read">Deuteronomy 4–6</span></label>
+      <label class="plan-day" data-day="50"><input type="checkbox" class="plan-check" data-day="50" /><span class="day-num">Day 50</span><span class="day-read">Deuteronomy 7–9</span></label>
+      <label class="plan-day" data-day="51"><input type="checkbox" class="plan-check" data-day="51" /><span class="day-num">Day 51</span><span class="day-read">Deuteronomy 10–13</span></label>
+      <label class="plan-day" data-day="52"><input type="checkbox" class="plan-check" data-day="52" /><span class="day-num">Day 52</span><span class="day-read">Deuteronomy 14–16</span></label>
+      <label class="plan-day" data-day="53"><input type="checkbox" class="plan-check" data-day="53" /><span class="day-num">Day 53</span><span class="day-read">Deuteronomy 17–19</span></label>
+      <label class="plan-day" data-day="54"><input type="checkbox" class="plan-check" data-day="54" /><span class="day-num">Day 54</span><span class="day-read">Deuteronomy 20–22</span></label>
+      <label class="plan-day" data-day="55"><input type="checkbox" class="plan-check" data-day="55" /><span class="day-num">Day 55</span><span class="day-read">Deuteronomy 23–26</span></label>
+      <label class="plan-day" data-day="56"><input type="checkbox" class="plan-check" data-day="56" /><span class="day-num">Day 56</span><span class="day-read">Deuteronomy 27–29</span></label>
+      <label class="plan-day" data-day="57"><input type="checkbox" class="plan-check" data-day="57" /><span class="day-num">Day 57</span><span class="day-read">Deuteronomy 30–32</span></label>
+      <label class="plan-day" data-day="58"><input type="checkbox" class="plan-check" data-day="58" /><span class="day-num">Day 58</span><span class="day-read">Deuteronomy 33–34; Joshua 1</span></label>
+      <label class="plan-day" data-day="59"><input type="checkbox" class="plan-check" data-day="59" /><span class="day-num">Day 59</span><span class="day-read">Joshua 2–5</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-3">
+    <h3 id="month-3">Month 3 <span>Days 60–90</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="60"><input type="checkbox" class="plan-check" data-day="60" /><span class="day-num">Day 60</span><span class="day-read">Joshua 6–8</span></label>
+      <label class="plan-day" data-day="61"><input type="checkbox" class="plan-check" data-day="61" /><span class="day-num">Day 61</span><span class="day-read">Joshua 9–11</span></label>
+      <label class="plan-day" data-day="62"><input type="checkbox" class="plan-check" data-day="62" /><span class="day-num">Day 62</span><span class="day-read">Joshua 12–14</span></label>
+      <label class="plan-day" data-day="63"><input type="checkbox" class="plan-check" data-day="63" /><span class="day-num">Day 63</span><span class="day-read">Joshua 15–18</span></label>
+      <label class="plan-day" data-day="64"><input type="checkbox" class="plan-check" data-day="64" /><span class="day-num">Day 64</span><span class="day-read">Joshua 19–21</span></label>
+      <label class="plan-day" data-day="65"><input type="checkbox" class="plan-check" data-day="65" /><span class="day-num">Day 65</span><span class="day-read">Joshua 22–24</span></label>
+      <label class="plan-day" data-day="66"><input type="checkbox" class="plan-check" data-day="66" /><span class="day-num">Day 66</span><span class="day-read">Judges 1–3</span></label>
+      <label class="plan-day" data-day="67"><input type="checkbox" class="plan-check" data-day="67" /><span class="day-num">Day 67</span><span class="day-read">Judges 4–7</span></label>
+      <label class="plan-day" data-day="68"><input type="checkbox" class="plan-check" data-day="68" /><span class="day-num">Day 68</span><span class="day-read">Judges 8–10</span></label>
+      <label class="plan-day" data-day="69"><input type="checkbox" class="plan-check" data-day="69" /><span class="day-num">Day 69</span><span class="day-read">Judges 11–13</span></label>
+      <label class="plan-day" data-day="70"><input type="checkbox" class="plan-check" data-day="70" /><span class="day-num">Day 70</span><span class="day-read">Judges 14–17</span></label>
+      <label class="plan-day" data-day="71"><input type="checkbox" class="plan-check" data-day="71" /><span class="day-num">Day 71</span><span class="day-read">Judges 18–20</span></label>
+      <label class="plan-day" data-day="72"><input type="checkbox" class="plan-check" data-day="72" /><span class="day-num">Day 72</span><span class="day-read">Judges 21; Ruth 1–2</span></label>
+      <label class="plan-day" data-day="73"><input type="checkbox" class="plan-check" data-day="73" /><span class="day-num">Day 73</span><span class="day-read">Ruth 3–4; 1 Samuel 1</span></label>
+      <label class="plan-day" data-day="74"><input type="checkbox" class="plan-check" data-day="74" /><span class="day-num">Day 74</span><span class="day-read">1 Samuel 2–5</span></label>
+      <label class="plan-day" data-day="75"><input type="checkbox" class="plan-check" data-day="75" /><span class="day-num">Day 75</span><span class="day-read">1 Samuel 6–8</span></label>
+      <label class="plan-day" data-day="76"><input type="checkbox" class="plan-check" data-day="76" /><span class="day-num">Day 76</span><span class="day-read">1 Samuel 9–11</span></label>
+      <label class="plan-day" data-day="77"><input type="checkbox" class="plan-check" data-day="77" /><span class="day-num">Day 77</span><span class="day-read">1 Samuel 12–14</span></label>
+      <label class="plan-day" data-day="78"><input type="checkbox" class="plan-check" data-day="78" /><span class="day-num">Day 78</span><span class="day-read">1 Samuel 15–18</span></label>
+      <label class="plan-day" data-day="79"><input type="checkbox" class="plan-check" data-day="79" /><span class="day-num">Day 79</span><span class="day-read">1 Samuel 19–21</span></label>
+      <label class="plan-day" data-day="80"><input type="checkbox" class="plan-check" data-day="80" /><span class="day-num">Day 80</span><span class="day-read">1 Samuel 22–24</span></label>
+      <label class="plan-day" data-day="81"><input type="checkbox" class="plan-check" data-day="81" /><span class="day-num">Day 81</span><span class="day-read">1 Samuel 25–27</span></label>
+      <label class="plan-day" data-day="82"><input type="checkbox" class="plan-check" data-day="82" /><span class="day-num">Day 82</span><span class="day-read">1 Samuel 28–31</span></label>
+      <label class="plan-day" data-day="83"><input type="checkbox" class="plan-check" data-day="83" /><span class="day-num">Day 83</span><span class="day-read">2 Samuel 1–3</span></label>
+      <label class="plan-day" data-day="84"><input type="checkbox" class="plan-check" data-day="84" /><span class="day-num">Day 84</span><span class="day-read">2 Samuel 4–6</span></label>
+      <label class="plan-day" data-day="85"><input type="checkbox" class="plan-check" data-day="85" /><span class="day-num">Day 85</span><span class="day-read">2 Samuel 7–9</span></label>
+      <label class="plan-day" data-day="86"><input type="checkbox" class="plan-check" data-day="86" /><span class="day-num">Day 86</span><span class="day-read">2 Samuel 10–13</span></label>
+      <label class="plan-day" data-day="87"><input type="checkbox" class="plan-check" data-day="87" /><span class="day-num">Day 87</span><span class="day-read">2 Samuel 14–16</span></label>
+      <label class="plan-day" data-day="88"><input type="checkbox" class="plan-check" data-day="88" /><span class="day-num">Day 88</span><span class="day-read">2 Samuel 17–19</span></label>
+      <label class="plan-day" data-day="89"><input type="checkbox" class="plan-check" data-day="89" /><span class="day-num">Day 89</span><span class="day-read">2 Samuel 20–22</span></label>
+      <label class="plan-day" data-day="90"><input type="checkbox" class="plan-check" data-day="90" /><span class="day-num">Day 90</span><span class="day-read">2 Samuel 23–24; 1 Kings 1–2</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-4">
+    <h3 id="month-4">Month 4 <span>Days 91–120</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="91"><input type="checkbox" class="plan-check" data-day="91" /><span class="day-num">Day 91</span><span class="day-read">1 Kings 3–5</span></label>
+      <label class="plan-day" data-day="92"><input type="checkbox" class="plan-check" data-day="92" /><span class="day-num">Day 92</span><span class="day-read">1 Kings 6–8</span></label>
+      <label class="plan-day" data-day="93"><input type="checkbox" class="plan-check" data-day="93" /><span class="day-num">Day 93</span><span class="day-read">1 Kings 9–11</span></label>
+      <label class="plan-day" data-day="94"><input type="checkbox" class="plan-check" data-day="94" /><span class="day-num">Day 94</span><span class="day-read">1 Kings 12–15</span></label>
+      <label class="plan-day" data-day="95"><input type="checkbox" class="plan-check" data-day="95" /><span class="day-num">Day 95</span><span class="day-read">1 Kings 16–18</span></label>
+      <label class="plan-day" data-day="96"><input type="checkbox" class="plan-check" data-day="96" /><span class="day-num">Day 96</span><span class="day-read">1 Kings 19–21</span></label>
+      <label class="plan-day" data-day="97"><input type="checkbox" class="plan-check" data-day="97" /><span class="day-num">Day 97</span><span class="day-read">1 Kings 22; 2 Kings 1–2</span></label>
+      <label class="plan-day" data-day="98"><input type="checkbox" class="plan-check" data-day="98" /><span class="day-num">Day 98</span><span class="day-read">2 Kings 3–6</span></label>
+      <label class="plan-day" data-day="99"><input type="checkbox" class="plan-check" data-day="99" /><span class="day-num">Day 99</span><span class="day-read">2 Kings 7–9</span></label>
+      <label class="plan-day" data-day="100"><input type="checkbox" class="plan-check" data-day="100" /><span class="day-num">Day 100</span><span class="day-read">2 Kings 10–12</span></label>
+      <label class="plan-day" data-day="101"><input type="checkbox" class="plan-check" data-day="101" /><span class="day-num">Day 101</span><span class="day-read">2 Kings 13–16</span></label>
+      <label class="plan-day" data-day="102"><input type="checkbox" class="plan-check" data-day="102" /><span class="day-num">Day 102</span><span class="day-read">2 Kings 17–19</span></label>
+      <label class="plan-day" data-day="103"><input type="checkbox" class="plan-check" data-day="103" /><span class="day-num">Day 103</span><span class="day-read">2 Kings 20–22</span></label>
+      <label class="plan-day" data-day="104"><input type="checkbox" class="plan-check" data-day="104" /><span class="day-num">Day 104</span><span class="day-read">2 Kings 23–25</span></label>
+      <label class="plan-day" data-day="105"><input type="checkbox" class="plan-check" data-day="105" /><span class="day-num">Day 105</span><span class="day-read">1 Chronicles 1–4</span></label>
+      <label class="plan-day" data-day="106"><input type="checkbox" class="plan-check" data-day="106" /><span class="day-num">Day 106</span><span class="day-read">1 Chronicles 5–7</span></label>
+      <label class="plan-day" data-day="107"><input type="checkbox" class="plan-check" data-day="107" /><span class="day-num">Day 107</span><span class="day-read">1 Chronicles 8–10</span></label>
+      <label class="plan-day" data-day="108"><input type="checkbox" class="plan-check" data-day="108" /><span class="day-num">Day 108</span><span class="day-read">1 Chronicles 11–13</span></label>
+      <label class="plan-day" data-day="109"><input type="checkbox" class="plan-check" data-day="109" /><span class="day-num">Day 109</span><span class="day-read">1 Chronicles 14–17</span></label>
+      <label class="plan-day" data-day="110"><input type="checkbox" class="plan-check" data-day="110" /><span class="day-num">Day 110</span><span class="day-read">1 Chronicles 18–20</span></label>
+      <label class="plan-day" data-day="111"><input type="checkbox" class="plan-check" data-day="111" /><span class="day-num">Day 111</span><span class="day-read">1 Chronicles 21–23</span></label>
+      <label class="plan-day" data-day="112"><input type="checkbox" class="plan-check" data-day="112" /><span class="day-num">Day 112</span><span class="day-read">1 Chronicles 24–26</span></label>
+      <label class="plan-day" data-day="113"><input type="checkbox" class="plan-check" data-day="113" /><span class="day-num">Day 113</span><span class="day-read">1 Chronicles 27–29; 2 Chronicles 1</span></label>
+      <label class="plan-day" data-day="114"><input type="checkbox" class="plan-check" data-day="114" /><span class="day-num">Day 114</span><span class="day-read">2 Chronicles 2–4</span></label>
+      <label class="plan-day" data-day="115"><input type="checkbox" class="plan-check" data-day="115" /><span class="day-num">Day 115</span><span class="day-read">2 Chronicles 5–7</span></label>
+      <label class="plan-day" data-day="116"><input type="checkbox" class="plan-check" data-day="116" /><span class="day-num">Day 116</span><span class="day-read">2 Chronicles 8–10</span></label>
+      <label class="plan-day" data-day="117"><input type="checkbox" class="plan-check" data-day="117" /><span class="day-num">Day 117</span><span class="day-read">2 Chronicles 11–14</span></label>
+      <label class="plan-day" data-day="118"><input type="checkbox" class="plan-check" data-day="118" /><span class="day-num">Day 118</span><span class="day-read">2 Chronicles 15–17</span></label>
+      <label class="plan-day" data-day="119"><input type="checkbox" class="plan-check" data-day="119" /><span class="day-num">Day 119</span><span class="day-read">2 Chronicles 18–20</span></label>
+      <label class="plan-day" data-day="120"><input type="checkbox" class="plan-check" data-day="120" /><span class="day-num">Day 120</span><span class="day-read">2 Chronicles 21–23</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-5">
+    <h3 id="month-5">Month 5 <span>Days 121–151</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="121"><input type="checkbox" class="plan-check" data-day="121" /><span class="day-num">Day 121</span><span class="day-read">2 Chronicles 24–27</span></label>
+      <label class="plan-day" data-day="122"><input type="checkbox" class="plan-check" data-day="122" /><span class="day-num">Day 122</span><span class="day-read">2 Chronicles 28–30</span></label>
+      <label class="plan-day" data-day="123"><input type="checkbox" class="plan-check" data-day="123" /><span class="day-num">Day 123</span><span class="day-read">2 Chronicles 31–33</span></label>
+      <label class="plan-day" data-day="124"><input type="checkbox" class="plan-check" data-day="124" /><span class="day-num">Day 124</span><span class="day-read">2 Chronicles 34–36</span></label>
+      <label class="plan-day" data-day="125"><input type="checkbox" class="plan-check" data-day="125" /><span class="day-num">Day 125</span><span class="day-read">Ezra 1–4</span></label>
+      <label class="plan-day" data-day="126"><input type="checkbox" class="plan-check" data-day="126" /><span class="day-num">Day 126</span><span class="day-read">Ezra 5–7</span></label>
+      <label class="plan-day" data-day="127"><input type="checkbox" class="plan-check" data-day="127" /><span class="day-num">Day 127</span><span class="day-read">Ezra 8–10</span></label>
+      <label class="plan-day" data-day="128"><input type="checkbox" class="plan-check" data-day="128" /><span class="day-num">Day 128</span><span class="day-read">Nehemiah 1–3</span></label>
+      <label class="plan-day" data-day="129"><input type="checkbox" class="plan-check" data-day="129" /><span class="day-num">Day 129</span><span class="day-read">Nehemiah 4–7</span></label>
+      <label class="plan-day" data-day="130"><input type="checkbox" class="plan-check" data-day="130" /><span class="day-num">Day 130</span><span class="day-read">Nehemiah 8–10</span></label>
+      <label class="plan-day" data-day="131"><input type="checkbox" class="plan-check" data-day="131" /><span class="day-num">Day 131</span><span class="day-read">Nehemiah 11–13</span></label>
+      <label class="plan-day" data-day="132"><input type="checkbox" class="plan-check" data-day="132" /><span class="day-num">Day 132</span><span class="day-read">Esther 1–3</span></label>
+      <label class="plan-day" data-day="133"><input type="checkbox" class="plan-check" data-day="133" /><span class="day-num">Day 133</span><span class="day-read">Esther 4–7</span></label>
+      <label class="plan-day" data-day="134"><input type="checkbox" class="plan-check" data-day="134" /><span class="day-num">Day 134</span><span class="day-read">Esther 8–10</span></label>
+      <label class="plan-day" data-day="135"><input type="checkbox" class="plan-check" data-day="135" /><span class="day-num">Day 135</span><span class="day-read">Job 1–3</span></label>
+      <label class="plan-day" data-day="136"><input type="checkbox" class="plan-check" data-day="136" /><span class="day-num">Day 136</span><span class="day-read">Job 4–7</span></label>
+      <label class="plan-day" data-day="137"><input type="checkbox" class="plan-check" data-day="137" /><span class="day-num">Day 137</span><span class="day-read">Job 8–10</span></label>
+      <label class="plan-day" data-day="138"><input type="checkbox" class="plan-check" data-day="138" /><span class="day-num">Day 138</span><span class="day-read">Job 11–13</span></label>
+      <label class="plan-day" data-day="139"><input type="checkbox" class="plan-check" data-day="139" /><span class="day-num">Day 139</span><span class="day-read">Job 14–16</span></label>
+      <label class="plan-day" data-day="140"><input type="checkbox" class="plan-check" data-day="140" /><span class="day-num">Day 140</span><span class="day-read">Job 17–20</span></label>
+      <label class="plan-day" data-day="141"><input type="checkbox" class="plan-check" data-day="141" /><span class="day-num">Day 141</span><span class="day-read">Job 21–23</span></label>
+      <label class="plan-day" data-day="142"><input type="checkbox" class="plan-check" data-day="142" /><span class="day-num">Day 142</span><span class="day-read">Job 24–26</span></label>
+      <label class="plan-day" data-day="143"><input type="checkbox" class="plan-check" data-day="143" /><span class="day-num">Day 143</span><span class="day-read">Job 27–29</span></label>
+      <label class="plan-day" data-day="144"><input type="checkbox" class="plan-check" data-day="144" /><span class="day-num">Day 144</span><span class="day-read">Job 30–33</span></label>
+      <label class="plan-day" data-day="145"><input type="checkbox" class="plan-check" data-day="145" /><span class="day-num">Day 145</span><span class="day-read">Job 34–36</span></label>
+      <label class="plan-day" data-day="146"><input type="checkbox" class="plan-check" data-day="146" /><span class="day-num">Day 146</span><span class="day-read">Job 37–39</span></label>
+      <label class="plan-day" data-day="147"><input type="checkbox" class="plan-check" data-day="147" /><span class="day-num">Day 147</span><span class="day-read">Job 40–42</span></label>
+      <label class="plan-day" data-day="148"><input type="checkbox" class="plan-check" data-day="148" /><span class="day-num">Day 148</span><span class="day-read">Psalms 1–4</span></label>
+      <label class="plan-day" data-day="149"><input type="checkbox" class="plan-check" data-day="149" /><span class="day-num">Day 149</span><span class="day-read">Psalms 5–7</span></label>
+      <label class="plan-day" data-day="150"><input type="checkbox" class="plan-check" data-day="150" /><span class="day-num">Day 150</span><span class="day-read">Psalms 8–10</span></label>
+      <label class="plan-day" data-day="151"><input type="checkbox" class="plan-check" data-day="151" /><span class="day-num">Day 151</span><span class="day-read">Psalms 11–13</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-6">
+    <h3 id="month-6">Month 6 <span>Days 152–181</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="152"><input type="checkbox" class="plan-check" data-day="152" /><span class="day-num">Day 152</span><span class="day-read">Psalms 14–17</span></label>
+      <label class="plan-day" data-day="153"><input type="checkbox" class="plan-check" data-day="153" /><span class="day-num">Day 153</span><span class="day-read">Psalms 18–20</span></label>
+      <label class="plan-day" data-day="154"><input type="checkbox" class="plan-check" data-day="154" /><span class="day-num">Day 154</span><span class="day-read">Psalms 21–23</span></label>
+      <label class="plan-day" data-day="155"><input type="checkbox" class="plan-check" data-day="155" /><span class="day-num">Day 155</span><span class="day-read">Psalms 24–26</span></label>
+      <label class="plan-day" data-day="156"><input type="checkbox" class="plan-check" data-day="156" /><span class="day-num">Day 156</span><span class="day-read">Psalms 27–30</span></label>
+      <label class="plan-day" data-day="157"><input type="checkbox" class="plan-check" data-day="157" /><span class="day-num">Day 157</span><span class="day-read">Psalms 31–33</span></label>
+      <label class="plan-day" data-day="158"><input type="checkbox" class="plan-check" data-day="158" /><span class="day-num">Day 158</span><span class="day-read">Psalms 34–36</span></label>
+      <label class="plan-day" data-day="159"><input type="checkbox" class="plan-check" data-day="159" /><span class="day-num">Day 159</span><span class="day-read">Psalms 37–39</span></label>
+      <label class="plan-day" data-day="160"><input type="checkbox" class="plan-check" data-day="160" /><span class="day-num">Day 160</span><span class="day-read">Psalms 40–43</span></label>
+      <label class="plan-day" data-day="161"><input type="checkbox" class="plan-check" data-day="161" /><span class="day-num">Day 161</span><span class="day-read">Psalms 44–46</span></label>
+      <label class="plan-day" data-day="162"><input type="checkbox" class="plan-check" data-day="162" /><span class="day-num">Day 162</span><span class="day-read">Psalms 47–49</span></label>
+      <label class="plan-day" data-day="163"><input type="checkbox" class="plan-check" data-day="163" /><span class="day-num">Day 163</span><span class="day-read">Psalms 50–52</span></label>
+      <label class="plan-day" data-day="164"><input type="checkbox" class="plan-check" data-day="164" /><span class="day-num">Day 164</span><span class="day-read">Psalms 53–56</span></label>
+      <label class="plan-day" data-day="165"><input type="checkbox" class="plan-check" data-day="165" /><span class="day-num">Day 165</span><span class="day-read">Psalms 57–59</span></label>
+      <label class="plan-day" data-day="166"><input type="checkbox" class="plan-check" data-day="166" /><span class="day-num">Day 166</span><span class="day-read">Psalms 60–62</span></label>
+      <label class="plan-day" data-day="167"><input type="checkbox" class="plan-check" data-day="167" /><span class="day-num">Day 167</span><span class="day-read">Psalms 63–66</span></label>
+      <label class="plan-day" data-day="168"><input type="checkbox" class="plan-check" data-day="168" /><span class="day-num">Day 168</span><span class="day-read">Psalms 67–69</span></label>
+      <label class="plan-day" data-day="169"><input type="checkbox" class="plan-check" data-day="169" /><span class="day-num">Day 169</span><span class="day-read">Psalms 70–72</span></label>
+      <label class="plan-day" data-day="170"><input type="checkbox" class="plan-check" data-day="170" /><span class="day-num">Day 170</span><span class="day-read">Psalms 73–75</span></label>
+      <label class="plan-day" data-day="171"><input type="checkbox" class="plan-check" data-day="171" /><span class="day-num">Day 171</span><span class="day-read">Psalms 76–79</span></label>
+      <label class="plan-day" data-day="172"><input type="checkbox" class="plan-check" data-day="172" /><span class="day-num">Day 172</span><span class="day-read">Psalms 80–82</span></label>
+      <label class="plan-day" data-day="173"><input type="checkbox" class="plan-check" data-day="173" /><span class="day-num">Day 173</span><span class="day-read">Psalms 83–85</span></label>
+      <label class="plan-day" data-day="174"><input type="checkbox" class="plan-check" data-day="174" /><span class="day-num">Day 174</span><span class="day-read">Psalms 86–88</span></label>
+      <label class="plan-day" data-day="175"><input type="checkbox" class="plan-check" data-day="175" /><span class="day-num">Day 175</span><span class="day-read">Psalms 89–92</span></label>
+      <label class="plan-day" data-day="176"><input type="checkbox" class="plan-check" data-day="176" /><span class="day-num">Day 176</span><span class="day-read">Psalms 93–95</span></label>
+      <label class="plan-day" data-day="177"><input type="checkbox" class="plan-check" data-day="177" /><span class="day-num">Day 177</span><span class="day-read">Psalms 96–98</span></label>
+      <label class="plan-day" data-day="178"><input type="checkbox" class="plan-check" data-day="178" /><span class="day-num">Day 178</span><span class="day-read">Psalms 99–101</span></label>
+      <label class="plan-day" data-day="179"><input type="checkbox" class="plan-check" data-day="179" /><span class="day-num">Day 179</span><span class="day-read">Psalms 102–105</span></label>
+      <label class="plan-day" data-day="180"><input type="checkbox" class="plan-check" data-day="180" /><span class="day-num">Day 180</span><span class="day-read">Psalms 106–108</span></label>
+      <label class="plan-day" data-day="181"><input type="checkbox" class="plan-check" data-day="181" /><span class="day-num">Day 181</span><span class="day-read">Psalms 109–111</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-7">
+    <h3 id="month-7">Month 7 <span>Days 182–212</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="182"><input type="checkbox" class="plan-check" data-day="182" /><span class="day-num">Day 182</span><span class="day-read">Psalms 112–114</span></label>
+      <label class="plan-day" data-day="183"><input type="checkbox" class="plan-check" data-day="183" /><span class="day-num">Day 183</span><span class="day-read">Psalms 115–118</span></label>
+      <label class="plan-day" data-day="184"><input type="checkbox" class="plan-check" data-day="184" /><span class="day-num">Day 184</span><span class="day-read">Psalms 119–121</span></label>
+      <label class="plan-day" data-day="185"><input type="checkbox" class="plan-check" data-day="185" /><span class="day-num">Day 185</span><span class="day-read">Psalms 122–124</span></label>
+      <label class="plan-day" data-day="186"><input type="checkbox" class="plan-check" data-day="186" /><span class="day-num">Day 186</span><span class="day-read">Psalms 125–127</span></label>
+      <label class="plan-day" data-day="187"><input type="checkbox" class="plan-check" data-day="187" /><span class="day-num">Day 187</span><span class="day-read">Psalms 128–131</span></label>
+      <label class="plan-day" data-day="188"><input type="checkbox" class="plan-check" data-day="188" /><span class="day-num">Day 188</span><span class="day-read">Psalms 132–134</span></label>
+      <label class="plan-day" data-day="189"><input type="checkbox" class="plan-check" data-day="189" /><span class="day-num">Day 189</span><span class="day-read">Psalms 135–137</span></label>
+      <label class="plan-day" data-day="190"><input type="checkbox" class="plan-check" data-day="190" /><span class="day-num">Day 190</span><span class="day-read">Psalms 138–140</span></label>
+      <label class="plan-day" data-day="191"><input type="checkbox" class="plan-check" data-day="191" /><span class="day-num">Day 191</span><span class="day-read">Psalms 141–144</span></label>
+      <label class="plan-day" data-day="192"><input type="checkbox" class="plan-check" data-day="192" /><span class="day-num">Day 192</span><span class="day-read">Psalms 145–147</span></label>
+      <label class="plan-day" data-day="193"><input type="checkbox" class="plan-check" data-day="193" /><span class="day-num">Day 193</span><span class="day-read">Psalms 148–150</span></label>
+      <label class="plan-day" data-day="194"><input type="checkbox" class="plan-check" data-day="194" /><span class="day-num">Day 194</span><span class="day-read">Proverbs 1–3</span></label>
+      <label class="plan-day" data-day="195"><input type="checkbox" class="plan-check" data-day="195" /><span class="day-num">Day 195</span><span class="day-read">Proverbs 4–7</span></label>
+      <label class="plan-day" data-day="196"><input type="checkbox" class="plan-check" data-day="196" /><span class="day-num">Day 196</span><span class="day-read">Proverbs 8–10</span></label>
+      <label class="plan-day" data-day="197"><input type="checkbox" class="plan-check" data-day="197" /><span class="day-num">Day 197</span><span class="day-read">Proverbs 11–13</span></label>
+      <label class="plan-day" data-day="198"><input type="checkbox" class="plan-check" data-day="198" /><span class="day-num">Day 198</span><span class="day-read">Proverbs 14–16</span></label>
+      <label class="plan-day" data-day="199"><input type="checkbox" class="plan-check" data-day="199" /><span class="day-num">Day 199</span><span class="day-read">Proverbs 17–20</span></label>
+      <label class="plan-day" data-day="200"><input type="checkbox" class="plan-check" data-day="200" /><span class="day-num">Day 200</span><span class="day-read">Proverbs 21–23</span></label>
+      <label class="plan-day" data-day="201"><input type="checkbox" class="plan-check" data-day="201" /><span class="day-num">Day 201</span><span class="day-read">Proverbs 24–26</span></label>
+      <label class="plan-day" data-day="202"><input type="checkbox" class="plan-check" data-day="202" /><span class="day-num">Day 202</span><span class="day-read">Proverbs 27–30</span></label>
+      <label class="plan-day" data-day="203"><input type="checkbox" class="plan-check" data-day="203" /><span class="day-num">Day 203</span><span class="day-read">Proverbs 31; Ecclesiastes 1–2</span></label>
+      <label class="plan-day" data-day="204"><input type="checkbox" class="plan-check" data-day="204" /><span class="day-num">Day 204</span><span class="day-read">Ecclesiastes 3–5</span></label>
+      <label class="plan-day" data-day="205"><input type="checkbox" class="plan-check" data-day="205" /><span class="day-num">Day 205</span><span class="day-read">Ecclesiastes 6–8</span></label>
+      <label class="plan-day" data-day="206"><input type="checkbox" class="plan-check" data-day="206" /><span class="day-num">Day 206</span><span class="day-read">Ecclesiastes 9–12</span></label>
+      <label class="plan-day" data-day="207"><input type="checkbox" class="plan-check" data-day="207" /><span class="day-num">Day 207</span><span class="day-read">Song of Solomon 1–3</span></label>
+      <label class="plan-day" data-day="208"><input type="checkbox" class="plan-check" data-day="208" /><span class="day-num">Day 208</span><span class="day-read">Song of Solomon 4–6</span></label>
+      <label class="plan-day" data-day="209"><input type="checkbox" class="plan-check" data-day="209" /><span class="day-num">Day 209</span><span class="day-read">Song of Solomon 7–8; Isaiah 1</span></label>
+      <label class="plan-day" data-day="210"><input type="checkbox" class="plan-check" data-day="210" /><span class="day-num">Day 210</span><span class="day-read">Isaiah 2–5</span></label>
+      <label class="plan-day" data-day="211"><input type="checkbox" class="plan-check" data-day="211" /><span class="day-num">Day 211</span><span class="day-read">Isaiah 6–8</span></label>
+      <label class="plan-day" data-day="212"><input type="checkbox" class="plan-check" data-day="212" /><span class="day-num">Day 212</span><span class="day-read">Isaiah 9–11</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-8">
+    <h3 id="month-8">Month 8 <span>Days 213–243</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="213"><input type="checkbox" class="plan-check" data-day="213" /><span class="day-num">Day 213</span><span class="day-read">Isaiah 12–14</span></label>
+      <label class="plan-day" data-day="214"><input type="checkbox" class="plan-check" data-day="214" /><span class="day-num">Day 214</span><span class="day-read">Isaiah 15–18</span></label>
+      <label class="plan-day" data-day="215"><input type="checkbox" class="plan-check" data-day="215" /><span class="day-num">Day 215</span><span class="day-read">Isaiah 19–21</span></label>
+      <label class="plan-day" data-day="216"><input type="checkbox" class="plan-check" data-day="216" /><span class="day-num">Day 216</span><span class="day-read">Isaiah 22–24</span></label>
+      <label class="plan-day" data-day="217"><input type="checkbox" class="plan-check" data-day="217" /><span class="day-num">Day 217</span><span class="day-read">Isaiah 25–27</span></label>
+      <label class="plan-day" data-day="218"><input type="checkbox" class="plan-check" data-day="218" /><span class="day-num">Day 218</span><span class="day-read">Isaiah 28–31</span></label>
+      <label class="plan-day" data-day="219"><input type="checkbox" class="plan-check" data-day="219" /><span class="day-num">Day 219</span><span class="day-read">Isaiah 32–34</span></label>
+      <label class="plan-day" data-day="220"><input type="checkbox" class="plan-check" data-day="220" /><span class="day-num">Day 220</span><span class="day-read">Isaiah 35–37</span></label>
+      <label class="plan-day" data-day="221"><input type="checkbox" class="plan-check" data-day="221" /><span class="day-num">Day 221</span><span class="day-read">Isaiah 38–40</span></label>
+      <label class="plan-day" data-day="222"><input type="checkbox" class="plan-check" data-day="222" /><span class="day-num">Day 222</span><span class="day-read">Isaiah 41–44</span></label>
+      <label class="plan-day" data-day="223"><input type="checkbox" class="plan-check" data-day="223" /><span class="day-num">Day 223</span><span class="day-read">Isaiah 45–47</span></label>
+      <label class="plan-day" data-day="224"><input type="checkbox" class="plan-check" data-day="224" /><span class="day-num">Day 224</span><span class="day-read">Isaiah 48–50</span></label>
+      <label class="plan-day" data-day="225"><input type="checkbox" class="plan-check" data-day="225" /><span class="day-num">Day 225</span><span class="day-read">Isaiah 51–53</span></label>
+      <label class="plan-day" data-day="226"><input type="checkbox" class="plan-check" data-day="226" /><span class="day-num">Day 226</span><span class="day-read">Isaiah 54–57</span></label>
+      <label class="plan-day" data-day="227"><input type="checkbox" class="plan-check" data-day="227" /><span class="day-num">Day 227</span><span class="day-read">Isaiah 58–60</span></label>
+      <label class="plan-day" data-day="228"><input type="checkbox" class="plan-check" data-day="228" /><span class="day-num">Day 228</span><span class="day-read">Isaiah 61–63</span></label>
+      <label class="plan-day" data-day="229"><input type="checkbox" class="plan-check" data-day="229" /><span class="day-num">Day 229</span><span class="day-read">Isaiah 64–66</span></label>
+      <label class="plan-day" data-day="230"><input type="checkbox" class="plan-check" data-day="230" /><span class="day-num">Day 230</span><span class="day-read">Jeremiah 1–4</span></label>
+      <label class="plan-day" data-day="231"><input type="checkbox" class="plan-check" data-day="231" /><span class="day-num">Day 231</span><span class="day-read">Jeremiah 5–7</span></label>
+      <label class="plan-day" data-day="232"><input type="checkbox" class="plan-check" data-day="232" /><span class="day-num">Day 232</span><span class="day-read">Jeremiah 8–10</span></label>
+      <label class="plan-day" data-day="233"><input type="checkbox" class="plan-check" data-day="233" /><span class="day-num">Day 233</span><span class="day-read">Jeremiah 11–14</span></label>
+      <label class="plan-day" data-day="234"><input type="checkbox" class="plan-check" data-day="234" /><span class="day-num">Day 234</span><span class="day-read">Jeremiah 15–17</span></label>
+      <label class="plan-day" data-day="235"><input type="checkbox" class="plan-check" data-day="235" /><span class="day-num">Day 235</span><span class="day-read">Jeremiah 18–20</span></label>
+      <label class="plan-day" data-day="236"><input type="checkbox" class="plan-check" data-day="236" /><span class="day-num">Day 236</span><span class="day-read">Jeremiah 21–23</span></label>
+      <label class="plan-day" data-day="237"><input type="checkbox" class="plan-check" data-day="237" /><span class="day-num">Day 237</span><span class="day-read">Jeremiah 24–27</span></label>
+      <label class="plan-day" data-day="238"><input type="checkbox" class="plan-check" data-day="238" /><span class="day-num">Day 238</span><span class="day-read">Jeremiah 28–30</span></label>
+      <label class="plan-day" data-day="239"><input type="checkbox" class="plan-check" data-day="239" /><span class="day-num">Day 239</span><span class="day-read">Jeremiah 31–33</span></label>
+      <label class="plan-day" data-day="240"><input type="checkbox" class="plan-check" data-day="240" /><span class="day-num">Day 240</span><span class="day-read">Jeremiah 34–36</span></label>
+      <label class="plan-day" data-day="241"><input type="checkbox" class="plan-check" data-day="241" /><span class="day-num">Day 241</span><span class="day-read">Jeremiah 37–40</span></label>
+      <label class="plan-day" data-day="242"><input type="checkbox" class="plan-check" data-day="242" /><span class="day-num">Day 242</span><span class="day-read">Jeremiah 41–43</span></label>
+      <label class="plan-day" data-day="243"><input type="checkbox" class="plan-check" data-day="243" /><span class="day-num">Day 243</span><span class="day-read">Jeremiah 44–46</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-9">
+    <h3 id="month-9">Month 9 <span>Days 244–273</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="244"><input type="checkbox" class="plan-check" data-day="244" /><span class="day-num">Day 244</span><span class="day-read">Jeremiah 47–49</span></label>
+      <label class="plan-day" data-day="245"><input type="checkbox" class="plan-check" data-day="245" /><span class="day-num">Day 245</span><span class="day-read">Jeremiah 50–52; Lamentations 1</span></label>
+      <label class="plan-day" data-day="246"><input type="checkbox" class="plan-check" data-day="246" /><span class="day-num">Day 246</span><span class="day-read">Lamentations 2–4</span></label>
+      <label class="plan-day" data-day="247"><input type="checkbox" class="plan-check" data-day="247" /><span class="day-num">Day 247</span><span class="day-read">Lamentations 5; Ezekiel 1–2</span></label>
+      <label class="plan-day" data-day="248"><input type="checkbox" class="plan-check" data-day="248" /><span class="day-num">Day 248</span><span class="day-read">Ezekiel 3–5</span></label>
+      <label class="plan-day" data-day="249"><input type="checkbox" class="plan-check" data-day="249" /><span class="day-num">Day 249</span><span class="day-read">Ezekiel 6–9</span></label>
+      <label class="plan-day" data-day="250"><input type="checkbox" class="plan-check" data-day="250" /><span class="day-num">Day 250</span><span class="day-read">Ezekiel 10–12</span></label>
+      <label class="plan-day" data-day="251"><input type="checkbox" class="plan-check" data-day="251" /><span class="day-num">Day 251</span><span class="day-read">Ezekiel 13–15</span></label>
+      <label class="plan-day" data-day="252"><input type="checkbox" class="plan-check" data-day="252" /><span class="day-num">Day 252</span><span class="day-read">Ezekiel 16–18</span></label>
+      <label class="plan-day" data-day="253"><input type="checkbox" class="plan-check" data-day="253" /><span class="day-num">Day 253</span><span class="day-read">Ezekiel 19–22</span></label>
+      <label class="plan-day" data-day="254"><input type="checkbox" class="plan-check" data-day="254" /><span class="day-num">Day 254</span><span class="day-read">Ezekiel 23–25</span></label>
+      <label class="plan-day" data-day="255"><input type="checkbox" class="plan-check" data-day="255" /><span class="day-num">Day 255</span><span class="day-read">Ezekiel 26–28</span></label>
+      <label class="plan-day" data-day="256"><input type="checkbox" class="plan-check" data-day="256" /><span class="day-num">Day 256</span><span class="day-read">Ezekiel 29–31</span></label>
+      <label class="plan-day" data-day="257"><input type="checkbox" class="plan-check" data-day="257" /><span class="day-num">Day 257</span><span class="day-read">Ezekiel 32–35</span></label>
+      <label class="plan-day" data-day="258"><input type="checkbox" class="plan-check" data-day="258" /><span class="day-num">Day 258</span><span class="day-read">Ezekiel 36–38</span></label>
+      <label class="plan-day" data-day="259"><input type="checkbox" class="plan-check" data-day="259" /><span class="day-num">Day 259</span><span class="day-read">Ezekiel 39–41</span></label>
+      <label class="plan-day" data-day="260"><input type="checkbox" class="plan-check" data-day="260" /><span class="day-num">Day 260</span><span class="day-read">Ezekiel 42–44</span></label>
+      <label class="plan-day" data-day="261"><input type="checkbox" class="plan-check" data-day="261" /><span class="day-num">Day 261</span><span class="day-read">Ezekiel 45–48</span></label>
+      <label class="plan-day" data-day="262"><input type="checkbox" class="plan-check" data-day="262" /><span class="day-num">Day 262</span><span class="day-read">Daniel 1–3</span></label>
+      <label class="plan-day" data-day="263"><input type="checkbox" class="plan-check" data-day="263" /><span class="day-num">Day 263</span><span class="day-read">Daniel 4–6</span></label>
+      <label class="plan-day" data-day="264"><input type="checkbox" class="plan-check" data-day="264" /><span class="day-num">Day 264</span><span class="day-read">Daniel 7–9</span></label>
+      <label class="plan-day" data-day="265"><input type="checkbox" class="plan-check" data-day="265" /><span class="day-num">Day 265</span><span class="day-read">Daniel 10–12; Hosea 1</span></label>
+      <label class="plan-day" data-day="266"><input type="checkbox" class="plan-check" data-day="266" /><span class="day-num">Day 266</span><span class="day-read">Hosea 2–4</span></label>
+      <label class="plan-day" data-day="267"><input type="checkbox" class="plan-check" data-day="267" /><span class="day-num">Day 267</span><span class="day-read">Hosea 5–7</span></label>
+      <label class="plan-day" data-day="268"><input type="checkbox" class="plan-check" data-day="268" /><span class="day-num">Day 268</span><span class="day-read">Hosea 8–11</span></label>
+      <label class="plan-day" data-day="269"><input type="checkbox" class="plan-check" data-day="269" /><span class="day-num">Day 269</span><span class="day-read">Hosea 12–14</span></label>
+      <label class="plan-day" data-day="270"><input type="checkbox" class="plan-check" data-day="270" /><span class="day-num">Day 270</span><span class="day-read">Joel 1–3</span></label>
+      <label class="plan-day" data-day="271"><input type="checkbox" class="plan-check" data-day="271" /><span class="day-num">Day 271</span><span class="day-read">Amos 1–3</span></label>
+      <label class="plan-day" data-day="272"><input type="checkbox" class="plan-check" data-day="272" /><span class="day-num">Day 272</span><span class="day-read">Amos 4–7</span></label>
+      <label class="plan-day" data-day="273"><input type="checkbox" class="plan-check" data-day="273" /><span class="day-num">Day 273</span><span class="day-read">Amos 8–9; Obadiah 1</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-10">
+    <h3 id="month-10">Month 10 <span>Days 274–304</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="274"><input type="checkbox" class="plan-check" data-day="274" /><span class="day-num">Day 274</span><span class="day-read">Jonah 1–3</span></label>
+      <label class="plan-day" data-day="275"><input type="checkbox" class="plan-check" data-day="275" /><span class="day-num">Day 275</span><span class="day-read">Jonah 4; Micah 1–2</span></label>
+      <label class="plan-day" data-day="276"><input type="checkbox" class="plan-check" data-day="276" /><span class="day-num">Day 276</span><span class="day-read">Micah 3–6</span></label>
+      <label class="plan-day" data-day="277"><input type="checkbox" class="plan-check" data-day="277" /><span class="day-num">Day 277</span><span class="day-read">Micah 7; Nahum 1–2</span></label>
+      <label class="plan-day" data-day="278"><input type="checkbox" class="plan-check" data-day="278" /><span class="day-num">Day 278</span><span class="day-read">Nahum 3; Habakkuk 1–2</span></label>
+      <label class="plan-day" data-day="279"><input type="checkbox" class="plan-check" data-day="279" /><span class="day-num">Day 279</span><span class="day-read">Habakkuk 3; Zephaniah 1–2</span></label>
+      <label class="plan-day" data-day="280"><input type="checkbox" class="plan-check" data-day="280" /><span class="day-num">Day 280</span><span class="day-read">Zephaniah 3; Haggai 1–2; Zechariah 1</span></label>
+      <label class="plan-day" data-day="281"><input type="checkbox" class="plan-check" data-day="281" /><span class="day-num">Day 281</span><span class="day-read">Zechariah 2–4</span></label>
+      <label class="plan-day" data-day="282"><input type="checkbox" class="plan-check" data-day="282" /><span class="day-num">Day 282</span><span class="day-read">Zechariah 5–7</span></label>
+      <label class="plan-day" data-day="283"><input type="checkbox" class="plan-check" data-day="283" /><span class="day-num">Day 283</span><span class="day-read">Zechariah 8–10</span></label>
+      <label class="plan-day" data-day="284"><input type="checkbox" class="plan-check" data-day="284" /><span class="day-num">Day 284</span><span class="day-read">Zechariah 11–14</span></label>
+      <label class="plan-day" data-day="285"><input type="checkbox" class="plan-check" data-day="285" /><span class="day-num">Day 285</span><span class="day-read">Malachi 1–3</span></label>
+      <label class="plan-day" data-day="286"><input type="checkbox" class="plan-check" data-day="286" /><span class="day-num">Day 286</span><span class="day-read">Malachi 4; Matthew 1–2</span></label>
+      <label class="plan-day" data-day="287"><input type="checkbox" class="plan-check" data-day="287" /><span class="day-num">Day 287</span><span class="day-read">Matthew 3–5</span></label>
+      <label class="plan-day" data-day="288"><input type="checkbox" class="plan-check" data-day="288" /><span class="day-num">Day 288</span><span class="day-read">Matthew 6–9</span></label>
+      <label class="plan-day" data-day="289"><input type="checkbox" class="plan-check" data-day="289" /><span class="day-num">Day 289</span><span class="day-read">Matthew 10–12</span></label>
+      <label class="plan-day" data-day="290"><input type="checkbox" class="plan-check" data-day="290" /><span class="day-num">Day 290</span><span class="day-read">Matthew 13–15</span></label>
+      <label class="plan-day" data-day="291"><input type="checkbox" class="plan-check" data-day="291" /><span class="day-num">Day 291</span><span class="day-read">Matthew 16–18</span></label>
+      <label class="plan-day" data-day="292"><input type="checkbox" class="plan-check" data-day="292" /><span class="day-num">Day 292</span><span class="day-read">Matthew 19–22</span></label>
+      <label class="plan-day" data-day="293"><input type="checkbox" class="plan-check" data-day="293" /><span class="day-num">Day 293</span><span class="day-read">Matthew 23–25</span></label>
+      <label class="plan-day" data-day="294"><input type="checkbox" class="plan-check" data-day="294" /><span class="day-num">Day 294</span><span class="day-read">Matthew 26–28</span></label>
+      <label class="plan-day" data-day="295"><input type="checkbox" class="plan-check" data-day="295" /><span class="day-num">Day 295</span><span class="day-read">Mark 1–3</span></label>
+      <label class="plan-day" data-day="296"><input type="checkbox" class="plan-check" data-day="296" /><span class="day-num">Day 296</span><span class="day-read">Mark 4–7</span></label>
+      <label class="plan-day" data-day="297"><input type="checkbox" class="plan-check" data-day="297" /><span class="day-num">Day 297</span><span class="day-read">Mark 8–10</span></label>
+      <label class="plan-day" data-day="298"><input type="checkbox" class="plan-check" data-day="298" /><span class="day-num">Day 298</span><span class="day-read">Mark 11–13</span></label>
+      <label class="plan-day" data-day="299"><input type="checkbox" class="plan-check" data-day="299" /><span class="day-num">Day 299</span><span class="day-read">Mark 14–16; Luke 1</span></label>
+      <label class="plan-day" data-day="300"><input type="checkbox" class="plan-check" data-day="300" /><span class="day-num">Day 300</span><span class="day-read">Luke 2–4</span></label>
+      <label class="plan-day" data-day="301"><input type="checkbox" class="plan-check" data-day="301" /><span class="day-num">Day 301</span><span class="day-read">Luke 5–7</span></label>
+      <label class="plan-day" data-day="302"><input type="checkbox" class="plan-check" data-day="302" /><span class="day-num">Day 302</span><span class="day-read">Luke 8–10</span></label>
+      <label class="plan-day" data-day="303"><input type="checkbox" class="plan-check" data-day="303" /><span class="day-num">Day 303</span><span class="day-read">Luke 11–14</span></label>
+      <label class="plan-day" data-day="304"><input type="checkbox" class="plan-check" data-day="304" /><span class="day-num">Day 304</span><span class="day-read">Luke 15–17</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-11">
+    <h3 id="month-11">Month 11 <span>Days 305–334</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="305"><input type="checkbox" class="plan-check" data-day="305" /><span class="day-num">Day 305</span><span class="day-read">Luke 18–20</span></label>
+      <label class="plan-day" data-day="306"><input type="checkbox" class="plan-check" data-day="306" /><span class="day-num">Day 306</span><span class="day-read">Luke 21–23</span></label>
+      <label class="plan-day" data-day="307"><input type="checkbox" class="plan-check" data-day="307" /><span class="day-num">Day 307</span><span class="day-read">Luke 24; John 1–3</span></label>
+      <label class="plan-day" data-day="308"><input type="checkbox" class="plan-check" data-day="308" /><span class="day-num">Day 308</span><span class="day-read">John 4–6</span></label>
+      <label class="plan-day" data-day="309"><input type="checkbox" class="plan-check" data-day="309" /><span class="day-num">Day 309</span><span class="day-read">John 7–9</span></label>
+      <label class="plan-day" data-day="310"><input type="checkbox" class="plan-check" data-day="310" /><span class="day-num">Day 310</span><span class="day-read">John 10–12</span></label>
+      <label class="plan-day" data-day="311"><input type="checkbox" class="plan-check" data-day="311" /><span class="day-num">Day 311</span><span class="day-read">John 13–16</span></label>
+      <label class="plan-day" data-day="312"><input type="checkbox" class="plan-check" data-day="312" /><span class="day-num">Day 312</span><span class="day-read">John 17–19</span></label>
+      <label class="plan-day" data-day="313"><input type="checkbox" class="plan-check" data-day="313" /><span class="day-num">Day 313</span><span class="day-read">John 20–21; Acts 1</span></label>
+      <label class="plan-day" data-day="314"><input type="checkbox" class="plan-check" data-day="314" /><span class="day-num">Day 314</span><span class="day-read">Acts 2–4</span></label>
+      <label class="plan-day" data-day="315"><input type="checkbox" class="plan-check" data-day="315" /><span class="day-num">Day 315</span><span class="day-read">Acts 5–8</span></label>
+      <label class="plan-day" data-day="316"><input type="checkbox" class="plan-check" data-day="316" /><span class="day-num">Day 316</span><span class="day-read">Acts 9–11</span></label>
+      <label class="plan-day" data-day="317"><input type="checkbox" class="plan-check" data-day="317" /><span class="day-num">Day 317</span><span class="day-read">Acts 12–14</span></label>
+      <label class="plan-day" data-day="318"><input type="checkbox" class="plan-check" data-day="318" /><span class="day-num">Day 318</span><span class="day-read">Acts 15–17</span></label>
+      <label class="plan-day" data-day="319"><input type="checkbox" class="plan-check" data-day="319" /><span class="day-num">Day 319</span><span class="day-read">Acts 18–21</span></label>
+      <label class="plan-day" data-day="320"><input type="checkbox" class="plan-check" data-day="320" /><span class="day-num">Day 320</span><span class="day-read">Acts 22–24</span></label>
+      <label class="plan-day" data-day="321"><input type="checkbox" class="plan-check" data-day="321" /><span class="day-num">Day 321</span><span class="day-read">Acts 25–27</span></label>
+      <label class="plan-day" data-day="322"><input type="checkbox" class="plan-check" data-day="322" /><span class="day-num">Day 322</span><span class="day-read">Acts 28; Romans 1–2</span></label>
+      <label class="plan-day" data-day="323"><input type="checkbox" class="plan-check" data-day="323" /><span class="day-num">Day 323</span><span class="day-read">Romans 3–6</span></label>
+      <label class="plan-day" data-day="324"><input type="checkbox" class="plan-check" data-day="324" /><span class="day-num">Day 324</span><span class="day-read">Romans 7–9</span></label>
+      <label class="plan-day" data-day="325"><input type="checkbox" class="plan-check" data-day="325" /><span class="day-num">Day 325</span><span class="day-read">Romans 10–12</span></label>
+      <label class="plan-day" data-day="326"><input type="checkbox" class="plan-check" data-day="326" /><span class="day-num">Day 326</span><span class="day-read">Romans 13–15</span></label>
+      <label class="plan-day" data-day="327"><input type="checkbox" class="plan-check" data-day="327" /><span class="day-num">Day 327</span><span class="day-read">Romans 16; 1 Corinthians 1–3</span></label>
+      <label class="plan-day" data-day="328"><input type="checkbox" class="plan-check" data-day="328" /><span class="day-num">Day 328</span><span class="day-read">1 Corinthians 4–6</span></label>
+      <label class="plan-day" data-day="329"><input type="checkbox" class="plan-check" data-day="329" /><span class="day-num">Day 329</span><span class="day-read">1 Corinthians 7–9</span></label>
+      <label class="plan-day" data-day="330"><input type="checkbox" class="plan-check" data-day="330" /><span class="day-num">Day 330</span><span class="day-read">1 Corinthians 10–12</span></label>
+      <label class="plan-day" data-day="331"><input type="checkbox" class="plan-check" data-day="331" /><span class="day-num">Day 331</span><span class="day-read">1 Corinthians 13–16</span></label>
+      <label class="plan-day" data-day="332"><input type="checkbox" class="plan-check" data-day="332" /><span class="day-num">Day 332</span><span class="day-read">2 Corinthians 1–3</span></label>
+      <label class="plan-day" data-day="333"><input type="checkbox" class="plan-check" data-day="333" /><span class="day-num">Day 333</span><span class="day-read">2 Corinthians 4–6</span></label>
+      <label class="plan-day" data-day="334"><input type="checkbox" class="plan-check" data-day="334" /><span class="day-num">Day 334</span><span class="day-read">2 Corinthians 7–10</span></label>
+    </div>
+  </section>
+
+  <section class="plan-month" aria-labelledby="month-12">
+    <h3 id="month-12">Month 12 <span>Days 335–365</span></h3>
+    <div class="plan-days">
+      <label class="plan-day" data-day="335"><input type="checkbox" class="plan-check" data-day="335" /><span class="day-num">Day 335</span><span class="day-read">2 Corinthians 11–13</span></label>
+      <label class="plan-day" data-day="336"><input type="checkbox" class="plan-check" data-day="336" /><span class="day-num">Day 336</span><span class="day-read">Galatians 1–3</span></label>
+      <label class="plan-day" data-day="337"><input type="checkbox" class="plan-check" data-day="337" /><span class="day-num">Day 337</span><span class="day-read">Galatians 4–6</span></label>
+      <label class="plan-day" data-day="338"><input type="checkbox" class="plan-check" data-day="338" /><span class="day-num">Day 338</span><span class="day-read">Ephesians 1–4</span></label>
+      <label class="plan-day" data-day="339"><input type="checkbox" class="plan-check" data-day="339" /><span class="day-num">Day 339</span><span class="day-read">Ephesians 5–6; Philippians 1</span></label>
+      <label class="plan-day" data-day="340"><input type="checkbox" class="plan-check" data-day="340" /><span class="day-num">Day 340</span><span class="day-read">Philippians 2–4</span></label>
+      <label class="plan-day" data-day="341"><input type="checkbox" class="plan-check" data-day="341" /><span class="day-num">Day 341</span><span class="day-read">Colossians 1–3</span></label>
+      <label class="plan-day" data-day="342"><input type="checkbox" class="plan-check" data-day="342" /><span class="day-num">Day 342</span><span class="day-read">Colossians 4; 1 Thessalonians 1–3</span></label>
+      <label class="plan-day" data-day="343"><input type="checkbox" class="plan-check" data-day="343" /><span class="day-num">Day 343</span><span class="day-read">1 Thessalonians 4–5; 2 Thessalonians 1</span></label>
+      <label class="plan-day" data-day="344"><input type="checkbox" class="plan-check" data-day="344" /><span class="day-num">Day 344</span><span class="day-read">2 Thessalonians 2–3; 1 Timothy 1</span></label>
+      <label class="plan-day" data-day="345"><input type="checkbox" class="plan-check" data-day="345" /><span class="day-num">Day 345</span><span class="day-read">1 Timothy 2–4</span></label>
+      <label class="plan-day" data-day="346"><input type="checkbox" class="plan-check" data-day="346" /><span class="day-num">Day 346</span><span class="day-read">1 Timothy 5–6; 2 Timothy 1–2</span></label>
+      <label class="plan-day" data-day="347"><input type="checkbox" class="plan-check" data-day="347" /><span class="day-num">Day 347</span><span class="day-read">2 Timothy 3–4; Titus 1</span></label>
+      <label class="plan-day" data-day="348"><input type="checkbox" class="plan-check" data-day="348" /><span class="day-num">Day 348</span><span class="day-read">Titus 2–3; Philemon 1</span></label>
+      <label class="plan-day" data-day="349"><input type="checkbox" class="plan-check" data-day="349" /><span class="day-num">Day 349</span><span class="day-read">Hebrews 1–3</span></label>
+      <label class="plan-day" data-day="350"><input type="checkbox" class="plan-check" data-day="350" /><span class="day-num">Day 350</span><span class="day-read">Hebrews 4–7</span></label>
+      <label class="plan-day" data-day="351"><input type="checkbox" class="plan-check" data-day="351" /><span class="day-num">Day 351</span><span class="day-read">Hebrews 8–10</span></label>
+      <label class="plan-day" data-day="352"><input type="checkbox" class="plan-check" data-day="352" /><span class="day-num">Day 352</span><span class="day-read">Hebrews 11–13</span></label>
+      <label class="plan-day" data-day="353"><input type="checkbox" class="plan-check" data-day="353" /><span class="day-num">Day 353</span><span class="day-read">James 1–3</span></label>
+      <label class="plan-day" data-day="354"><input type="checkbox" class="plan-check" data-day="354" /><span class="day-num">Day 354</span><span class="day-read">James 4–5; 1 Peter 1–2</span></label>
+      <label class="plan-day" data-day="355"><input type="checkbox" class="plan-check" data-day="355" /><span class="day-num">Day 355</span><span class="day-read">1 Peter 3–5</span></label>
+      <label class="plan-day" data-day="356"><input type="checkbox" class="plan-check" data-day="356" /><span class="day-num">Day 356</span><span class="day-read">2 Peter 1–3</span></label>
+      <label class="plan-day" data-day="357"><input type="checkbox" class="plan-check" data-day="357" /><span class="day-num">Day 357</span><span class="day-read">1 John 1–3</span></label>
+      <label class="plan-day" data-day="358"><input type="checkbox" class="plan-check" data-day="358" /><span class="day-num">Day 358</span><span class="day-read">1 John 4–5; 2 John 1; 3 John 1</span></label>
+      <label class="plan-day" data-day="359"><input type="checkbox" class="plan-check" data-day="359" /><span class="day-num">Day 359</span><span class="day-read">Jude 1; Revelation 1–2</span></label>
+      <label class="plan-day" data-day="360"><input type="checkbox" class="plan-check" data-day="360" /><span class="day-num">Day 360</span><span class="day-read">Revelation 3–5</span></label>
+      <label class="plan-day" data-day="361"><input type="checkbox" class="plan-check" data-day="361" /><span class="day-num">Day 361</span><span class="day-read">Revelation 6–8</span></label>
+      <label class="plan-day" data-day="362"><input type="checkbox" class="plan-check" data-day="362" /><span class="day-num">Day 362</span><span class="day-read">Revelation 9–12</span></label>
+      <label class="plan-day" data-day="363"><input type="checkbox" class="plan-check" data-day="363" /><span class="day-num">Day 363</span><span class="day-read">Revelation 13–15</span></label>
+      <label class="plan-day" data-day="364"><input type="checkbox" class="plan-check" data-day="364" /><span class="day-num">Day 364</span><span class="day-read">Revelation 16–18</span></label>
+      <label class="plan-day" data-day="365"><input type="checkbox" class="plan-check" data-day="365" /><span class="day-num">Day 365</span><span class="day-read">Revelation 19–22</span></label>
+    </div>
+  </section>
+  </section>
+
+  <section class="about-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <details>
+      <summary>How many chapters a day is it?</summary>
+      <p>About 3–4. The Bible has 1,189 chapters; this plan reads them in order over 365 days — 271 days of 3 chapters and 94 days of 4, roughly 10–15 minutes of reading a day.</p>
+    </details>
+    <details>
+      <summary>Does the page remember my ticks?</summary>
+      <p>Yes, in this browser only. Ticks are saved in your browser's local storage; nothing is sent anywhere and there is no account. Clearing this site's data resets them.</p>
+    </details>
+    <details>
+      <summary>What order is it in?</summary>
+      <p>Straight through, Genesis to Revelation — the 66 books in their usual order, 1,189 chapters in all.</p>
+    </details>
+    <details>
+      <summary>Is this the same as the plan inside Bible Tracker?</summary>
+      <p>It is the same Bible. <a href="./">Bible Tracker</a> adds a chapter grid for all 66 books, streaks, notes, 74 translations and a finish-by-date plan that paces you to any date you choose; this page is a plain standalone checklist.</p>
+    </details>
+  </section>
+
+  <div class="cta-box">
+    <h2>Keep the streak going in Bible Tracker</h2>
+    <p class="prose">Tick chapters on a grid for all 66 books, see a streak calendar, and set a finish date to get a daily pace.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="./">Open Bible Tracker</a>
+      <a class="btn ghost" href="https://github.com/Changeling-Labs/bible-tracker" rel="noopener noreferrer">Read the source</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="https://changelinglabs.com/">More free, local-first apps from Changeling Labs</a></p>
+  <p><a href="https://changelinglabs.com/privacy.html">Privacy Policy</a> · <a href="./about.html">About Bible Tracker</a> · <a href="./">Open Bible Tracker</a></p>
+</footer>
+
+<script>
+(function () {
+  var KEY = "bible-tracker-year-plan-v1";
+  var TOTAL = 365;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".plan-check"));
+  var checked = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && Array.isArray(saved.days)) {
+      checked = saved.days.filter(function (n) { return n >= 1 && n <= TOTAL; });
+    }
+  } catch (e) { checked = []; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ days: checked })); } catch (e) {}
+  }
+
+  function render() {
+    var done = 0, next = null;
+    boxes.forEach(function (b) {
+      var d = Number(b.getAttribute("data-day"));
+      var on = checked.indexOf(d) !== -1;
+      b.checked = on;
+      var row = b.parentNode;
+      row.classList.toggle("done", on);
+      if (on) done++;
+      if (!on && next === null) next = d;
+      row.classList.toggle("next", next === d);
+    });
+    document.getElementById("progressTitle").textContent = done + " of " + TOTAL + " days done";
+    document.getElementById("progressFill").style.width = (done / TOTAL * 100).toFixed(1) + "%";
+    var reset = document.getElementById("resetBtn");
+    if (reset) reset.disabled = done === 0;
+    var bar = document.getElementById("progressBar");
+    if (bar) bar.setAttribute("aria-valuenow", String(done));
+    var nextEl = document.getElementById("progressNext");
+    if (next === null) {
+      nextEl.textContent = "All 365 days ticked — the whole Bible in a year. Well read.";
+      return;
+    }
+    var read = document.querySelector('.plan-day[data-day="' + next + '"] .day-read');
+    nextEl.textContent = "Next up · Day " + next + (read ? " — " + read.textContent : "");
+  }
+
+  boxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      var d = Number(b.getAttribute("data-day"));
+      var i = checked.indexOf(d);
+      if (b.checked && i === -1) checked.push(d);
+      if (!b.checked && i !== -1) checked.splice(i, 1);
+      save();
+      render();
+    });
+  });
+
+  var reset = document.getElementById("resetBtn");
+  if (reset) reset.addEventListener("click", function () {
+    if (!checked.length) return;
+    if (window.confirm("Clear all your ticks on this page?")) {
+      checked = [];
+      save();
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+<script>
+  // Cookieless, aggregate analytics on the production domain only.
+  (function () {
+    var host = location.hostname;
+    if (host !== 'changelinglabs.com' && host !== 'www.changelinglabs.com') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://changelinglabs.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"allow_local":false}');
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>
