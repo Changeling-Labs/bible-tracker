@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.17";
+  var APP_VERSION = "1.1.18";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -515,6 +515,45 @@
     });
     return { read: read, total: total, pct: total ? read / total : 0 };
   }
+
+  // ---------- Share ----------
+  // A short, honest progress line for the phone share sheet (or the clipboard
+  // on desktop). Built from the same derived tallies the dashboard shows:
+  // counts only, never notes or anything else private.
+  function shareSummary() {
+    var t = totals();
+    if (!t.read) {
+      return "I'm reading through the Bible with Bible Tracker — " + t.total.toLocaleString() + " chapters to go.";
+    }
+    var done = SEED.books.filter(function (b) { return bookStats(b.name).pct === 1; }).length;
+    var bits = [t.read.toLocaleString() + " of " + t.total.toLocaleString() + " chapters (" + fmtPct(t.pct) + ")"];
+    if (done > 0) bits.push(done + (done === 1 ? " book" : " books") + " finished");
+    var st = streak();
+    if (st > 0) bits.push(st + "-day streak");
+    return "My Bible reading: " + bits.join(", ") + ".";
+  }
+
+  function shareProgress() {
+    var text = shareSummary();
+    var url = "https://changelinglabs.com/bible-tracker/";
+    var note = $("shareNote");
+    function say(msg) { if (note) note.textContent = msg; }
+    var nav = (typeof navigator !== "undefined" && navigator) ? navigator : null;
+    if (nav && typeof nav.share === "function") {
+      try {
+        nav.share({ title: "Bible Tracker", text: text, url: url }).then(function () { say(""); }, function () {});
+        return;
+      } catch (e) {}
+    }
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === "function") {
+      nav.clipboard.writeText(text + " " + url).then(function () { say("Copied to clipboard ✓"); }, function () {
+        if (typeof window !== "undefined" && window.prompt) window.prompt("Copy your progress:", text + " " + url);
+      });
+      return;
+    }
+    if (typeof window !== "undefined" && window.prompt) window.prompt("Copy your progress:", text + " " + url);
+  }
+
   function inProgressBooks() {
     return SEED.books.filter(function (b) {
       var s = bookStats(b.name);
@@ -1915,6 +1954,7 @@
     renderSyncStatus();
     renderVersionStatus();
     $("undoBtn").addEventListener("click", function () { undoBulk(); });
+    $("shareBtn").addEventListener("click", shareProgress);
   }
 
   initControls();
@@ -1954,7 +1994,8 @@
       getSession: getSession,
       kvGet: kvGet,
       kvSet: kvSet,
-      loadStateFromObject: loadStateFromObject
+      loadStateFromObject: loadStateFromObject,
+      shareSummary: shareSummary
     };
   }
 })();

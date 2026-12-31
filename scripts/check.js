@@ -756,6 +756,29 @@ function bootSync(store, cfg) {
     console.log("  \u2717 cloud sync tests crashed \u2014 " + (e && e.message ? e.message : e));
   }
 
+  // ---------- share summary ----------
+  section("share summary");
+  var shareFresh = boot(null);
+  eq("fresh install shares the getting-started line",
+     shareFresh.__bt.shareSummary(),
+     "I'm reading through the Bible with Bible Tracker \u2014 1,189 chapters to go.");
+
+  var shareRead = {};
+  SEED.books.forEach(function (b) {
+    shareRead[b.name] = [];
+    for (var ci = 1; ci <= b.chapters; ci++) shareRead[b.name].push(b.name === "Genesis");
+  });
+  var shareDays = {};
+  shareDays[localDayKey(Date.now())] = 3;
+  shareDays[localDayKey(Date.now() - 864e5)] = 3;
+  var shared = boot({ read: shareRead, history: [], days: shareDays, bookLast: {}, translation: "NKJV",
+     plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+  eq("share text reports chapters, books and the streak",
+     shared.__bt.shareSummary(),
+     "My Bible reading: 50 of 1,189 chapters (4.2%), 1 book finished, 2-day streak.");
+  ok("share button has a live region for the copy fallback",
+     read("index.html").indexOf('id="shareBtn"') !== -1 && read("index.html").indexOf('id="shareNote"') !== -1);
+
   // ---------- summary ----------
   console.log("\n" + (failures ? "\u2717 " + failures + " of " + checks + " checks failed" : "\u2713 all " + checks + " checks passed"));
   process.exit(failures ? 1 : 0);
