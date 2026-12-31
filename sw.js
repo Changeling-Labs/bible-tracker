@@ -2,7 +2,7 @@
  * Same-origin requests always try the network first and fall back to the
  * cache, so app updates show up on reload instead of going stale. The cache
  * is only the offline safety net. Bump CACHE to evict old precaches. */
-var CACHE = "bible-tracker-v25";
+var CACHE = "bible-tracker-v26";
 var ASSETS = [
   "./",
   "./index.html",
