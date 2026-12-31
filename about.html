@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bible Tracker — track your read-through, chapter by chapter</title>
+<meta name="description" content="A free Bible reading tracker with a chapter grid for all 66 books, streaks, a finish-by-date plan and offline support. No account needed." />
+<meta name="theme-color" content="#0e1117" />
+<link rel="canonical" href="https://changelinglabs.com/bible-tracker/about.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bible Tracker — track your read-through, chapter by chapter" />
+<meta property="og:description" content="A free Bible reading tracker with a chapter grid for all 66 books, streaks, a finish-by-date plan and offline support. No account needed." />
+<meta property="og:url" content="https://changelinglabs.com/bible-tracker/about.html" />
+<meta property="og:image" content="https://changelinglabs.com/icons/lockup.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bible Tracker",
+  "url": "https://changelinglabs.com/bible-tracker/",
+  "description": "Read-through-the-Bible progress tracker with per-book chapter grids, streaks, a finish-by-date plan and offline support.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web (installable PWA)",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Changeling Labs", "url": "https://changelinglabs.com/" }
+}
+</script>
+<style>
+  .brand-name { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 0.2px; }
+  #hero-title { max-width: 600px; text-wrap: balance; }
+  main a:not(.btn), footer a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 10px; }
+  .fineprint { color: var(--muted); font-size: 0.84rem; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
+  .chips li {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.04); color: var(--muted); font-size: 0.8rem; white-space: nowrap;
+  }
+  .about-section { padding: 40px 0 0; }
+  .about-section h2 { margin: 0 0 10px; font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2px; }
+  .about-section h3 { margin: 0 0 6px; font-size: 17px; }
+  .rule { width: 44px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 0 18px; }
+  .topbar, main, footer { max-width: 940px; }
+  .prose { color: var(--muted); }
+  .prose p { margin: 0 0 12px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  @media (max-width: 900px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .feature-grid { grid-template-columns: 1fr; } }
+  .feature-grid .card h3 { color: var(--accent); }
+  .feature-grid .card p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+  .steps { list-style: none; counter-reset: step; display: grid; gap: 18px; margin: 16px 0 0; padding: 0; }
+  .steps li { position: relative; padding-left: 48px; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.9rem;
+    display: grid; place-items: center;
+  }
+  .steps p { margin: 0; color: var(--muted); }
+  ul.plain { margin: 14px 0 0; padding-left: 1.15em; display: grid; gap: 9px; color: var(--muted); }
+  ul.plain strong { color: var(--text); }
+  details {
+    border: 1px solid var(--card-border); border-radius: var(--radius);
+    background: rgba(26, 33, 48, 0.55); padding: 0 16px; margin-bottom: 10px;
+  }
+  summary { cursor: pointer; padding: 13px 0; font-weight: 600; color: var(--text); }
+  details[open] summary { padding-bottom: 6px; }
+  details p { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+  .cta-box {
+    margin-top: 44px; border: 1px solid var(--card-border); border-radius: 18px; padding: 26px 24px;
+    background: radial-gradient(600px 220px at 85% 0%, rgba(240, 182, 76, 0.18), transparent 60%), linear-gradient(180deg, #232c42, #171d2b);
+  }
+  .cta-box h2 { margin: 0 0 4px; font-size: clamp(22px, 3.4vw, 30px); }
+  .cta-box .cta-row { margin: 10px 0 0; }
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--card-border); }
+  footer p { margin: 0 0 6px; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <div>
+      <p class="brand-name">Bible Tracker</p>
+      <p class="subtitle">Read through the whole Bible, one chapter at a time</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <a class="btn primary" href="./">Open Bible Tracker</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-eyebrow">Free · No account · Works offline</p>
+    <h1 class="hero-title" id="hero-title">Read through the whole Bible, one chapter at a time.</h1>
+    <p class="hero-sub">Bible Tracker makes a read-through plan keepable: a chapter grid for every book, a streak calendar and a finish-by-date pace — on your device, no account.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="./">Open Bible Tracker</a>
+      <a class="btn ghost" href="https://github.com/Changeling-Labs/bible-tracker" rel="noopener noreferrer">See the code on GitHub</a>
+    </div>
+    <p class="fineprint">Install from your browser · Works offline · Progress saves as you go</p>
+    <ul class="chips" aria-label="Bible Tracker at a glance">
+      <li>Free</li>
+      <li>No account</li>
+      <li>66 books · 1,189 chapters</li>
+      <li>Your data stays on your device</li>
+    </ul>
+  </section>
+
+  <section class="about-section" aria-labelledby="glance-title">
+    <h2 id="glance-title">See the whole read-through at a glance</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="prose">
+      <p>Every book gets its own grid of chapters. Tap a chapter as you read it, or use the one-tap <strong>Mark read ✓</strong> button for the next one. All 66 books and all 1,189 chapters are there, grouped by testament and genre, with a % complete that moves as you do. A fresh install starts empty — the reading is all yours.</p>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="built-title">
+    <h2 id="built-title">Built for the way people actually read</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="feature-grid">
+      <article class="card">
+        <h3>Three streams (the default)</h3>
+        <p>Today's portion picks the next chapter from the Old Testament, the New Testament and Psalms &amp; Wisdom, so you're always moving in three directions.</p>
+      </article>
+      <article class="card">
+        <h3>Single book focus</h3>
+        <p>Read one book straight through instead. Finishing a book celebrates it and suggests the next unread one.</p>
+      </article>
+      <article class="card">
+        <h3>Finish-by-date plan</h3>
+        <p>Pick a target date and get a daily chapters/day number, an on-track or behind verdict from your 7-day pace, and a checkable <em>today's portion</em> list.</p>
+      </article>
+      <article class="card">
+        <h3>Streaks you can see</h3>
+        <p>Current and best day-streak, a 26-week heatmap and a cumulative progress chart. Stats are permanent per-day tallies, so a year of reading can't fall off the end of the log.</p>
+      </article>
+      <article class="card">
+        <h3>Notes and stars</h3>
+        <p>A note panel per book; noted chapters get a gold dot, starred ones a gold outline.</p>
+      </article>
+      <article class="card">
+        <h3>74 translations</h3>
+        <p>Every chapter link opens on Bible.com in the translation you choose (NKJV by default).</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <ol class="steps">
+      <li>
+        <h3>Open it</h3>
+        <p>Go to changelinglabs.com/bible-tracker on your phone, tablet or computer — or add it to your home screen / dock so it stays to hand. It works from <code>file://</code> too, and offline after the first load.</p>
+      </li>
+      <li>
+        <h3>Choose how you read</h3>
+        <p>Pick Three streams or Single book focus, set a target date for the finish-by-date plan, and choose your Bible.com translation.</p>
+      </li>
+      <li>
+        <h3>Tap as you go</h3>
+        <p>Each chapter marks itself done. Progress shows % complete, your streak and your pace; Export keeps a JSON backup for moving devices.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="about-section" aria-labelledby="inside-title">
+    <h2 id="inside-title">What's inside</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <ul class="plain">
+      <li><strong>Per-book chapter grids</strong> for all 66 books, with a one-tap button to mark the next chapter, "Mark all N left", status filters and Bible.com links.</li>
+      <li><strong>Streak &amp; history</strong> — day streak, all-time best, 26-week heatmap, cumulative chart and the timestamped log.</li>
+      <li><strong>Finish-by-date plan</strong> — daily chapters, on-track/behind verdict from the last 7 days.</li>
+      <li><strong>Two reading styles</strong> — Three streams or Single book focus, switchable in Settings.</li>
+      <li><strong>Progress by genre</strong> — 12 bars from Pentateuch to the Gospels, taken from the original spreadsheet's classifications.</li>
+      <li><strong>Export / import / reset</strong> — JSON backup any time; auto-saves locally as you go.</li>
+      <li><strong>Optional cloud sync</strong> — sign in from Settings with an email code to keep progress across devices. Nothing leaves your device until you sign in.</li>
+      <li><strong>Installable and offline</strong> — a proper PWA with an update banner, not a tab you lose.</li>
+    </ul>
+  </section>
+
+  <section class="about-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <details>
+      <summary>Is Bible Tracker free?</summary>
+      <p>Yes — free to use, MIT-licensed, and the source is public on GitHub.</p>
+    </details>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No. Everything works without one. Cloud sync is optional: sign in with an email code from Settings if you want the same progress on a laptop, phone and tablet.</p>
+    </details>
+    <details>
+      <summary>Where is my progress saved?</summary>
+      <p>In your browser's local storage on the device you're using. Use Export to save a JSON backup, and Import to restore it (or move it to a new phone). With cloud sync on, progress follows you between devices.</p>
+    </details>
+    <details>
+      <summary>Does it work offline?</summary>
+      <p>Yes. After the first load the app is cached and opens with no signal. Only the chapter links need the internet, because they open on Bible.com.</p>
+    </details>
+    <details>
+      <summary>Does the app show the Bible text itself?</summary>
+      <p>No. Bible Tracker is a tracker: every chapter link opens on Bible.com in your chosen translation. It never rewrites or rehosts scripture.</p>
+    </details>
+    <details>
+      <summary>Which translations can I use?</summary>
+      <p>All 74 from the original spreadsheet, picked in Settings; NKJV by default.</p>
+    </details>
+    <details>
+      <summary>Why does my new install show 0%?</summary>
+      <p>By design. A fresh install ships no reading progress from anyone else, so every install starts empty and only your own reading is counted.</p>
+    </details>
+    <details>
+      <summary>I want to read it in a year — will this plan it for me?</summary>
+      <p>Pick your finish date and the app turns it into a daily chapters/day figure, with an on-track or behind verdict based on your last 7 days.</p>
+    </details>
+    <details>
+      <summary>Where did it come from?</summary>
+      <p>It started as a personal Bible-reading spreadsheet. The app is the public version of that tracker.</p>
+    </details>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="cta-box">
+      <h2 id="cta-title">Open Bible Tracker — free, no account, works offline.</h2>
+      <div class="cta-row">
+        <a class="btn primary" href="./">Open Bible Tracker</a>
+        <a class="btn ghost" href="https://github.com/Changeling-Labs/bible-tracker" rel="noopener noreferrer">Read the source</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://changelinglabs.com/">More free, local-first apps from Changeling Labs</a></p>
+  <p><a href="https://changelinglabs.com/privacy.html">Privacy Policy</a> · <a href="./">Open Bible Tracker</a></p>
+</footer>
+</body>
+</html>
