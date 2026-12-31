@@ -74,6 +74,9 @@ main { max-width: 1180px; margin: 0 auto; }
 .settings-dialog select { max-width: none; }
 .settings-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .settings-dialog .hint { margin: 0; }
+.plan-mode { display: flex; flex-direction: column; gap: 6px; }
+.plan-mode-label { font-size: 11px; color: var(--muted); }
+.plan-mode .segmented { align-self: flex-start; max-width: 100%; }
 select, input[type="search"] {
   background: var(--bg-soft);
   color: var(--text);
@@ -291,6 +294,44 @@ select, input[type="search"] {
   color: var(--accent); border: 1px solid rgba(240, 182, 76, 0.45);
   border-radius: 999px; padding: 2px 8px;
 }
+/* ---------- Single-book focus hero ---------- */
+.focus-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.focus-title {
+  margin: 8px 0 4px;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 800; letter-spacing: -0.5px; line-height: 1.05;
+}
+.focus-title.done { font-size: clamp(26px, 4vw, 38px); }
+.focus-num { color: var(--accent); }
+.focus-sub { margin: 0; color: var(--muted); font-size: 13px; }
+.focus-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+.focus-progress { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.focus-bar { flex: 1 1 240px; height: 10px; background: #2b3549; border-radius: 999px; overflow: hidden; }
+.focus-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2ca86c, var(--read)); transition: width 0.4s ease; }
+.focus-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.focus-count strong { color: var(--text); }
+.focus-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 4px; margin-top: 12px; }
+.focus-ch {
+  display: grid; place-items: center; height: 22px;
+  font-size: 10px; font-weight: 700; color: var(--muted);
+  background: var(--unread); border: 1px solid var(--card-border); border-radius: 5px;
+}
+.focus-ch.read { background: rgba(61, 220, 132, 0.28); border-color: rgba(61, 220, 132, 0.5); color: var(--read); }
+.focus-ch.next { background: rgba(240, 182, 76, 0.18); border: 2px solid var(--accent); color: var(--accent); font-weight: 800; }
+@media (max-width: 640px) {
+  .focus-chapters { grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 3px; }
+  .focus-ch { height: 18px; font-size: 9px; border-radius: 4px; }
+}
+.focus-legend { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
+.focus-next {
+  margin-top: 14px; padding: 14px 16px; max-width: 520px;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.focus-next-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+.focus-next-book { font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+.focus-next-sub { font-size: 12px; color: var(--muted); }
+.focus-next .focus-actions { padding-top: 8px; }
 
 /* ---------- Genres ---------- */
 .genres { margin-bottom: 14px; }

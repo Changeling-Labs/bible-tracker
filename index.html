@@ -47,6 +47,14 @@
       <select id="translationSelect" aria-label="Bible.com translation"></select>
     </label>
     <p class="hint">Every chapter link opens on Bible.com in this translation.</p>
+    <div class="plan-mode">
+      <span class="plan-mode-label">Reading plan</span>
+      <div class="segmented" role="group" aria-label="Reading plan style">
+        <button type="button" id="planModeStreams" class="active" aria-pressed="true">Three streams</button>
+        <button type="button" id="planModeBook" aria-pressed="false">Single book focus</button>
+      </div>
+      <p class="hint" id="planModeHint"></p>
+    </div>
     <div class="settings-row">
       <button id="exportBtn" class="btn ghost" title="Download your progress as JSON">Export</button>
       <button id="importBtn" class="btn ghost" title="Restore progress from a JSON file">Import</button>

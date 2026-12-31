@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.11";
+  var APP_VERSION = "1.1.12";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -63,6 +63,8 @@
       bookLast: {},   // book name -> when its most recent chapter was marked
       translation: SEED.defaultTranslationAbbr,
       plan: { target: null },
+      readingMode: "streams", // "streams" = OT / NT / Wisdom picks; "book" = single-book focus
+      focusBook: null,        // pinned book in single-book mode (null = pick automatically)
       notes: {},
       notif: { enabled: false, time: "08:00", last: "" },
       lastExport: 0,
@@ -162,6 +164,8 @@
         st.notif.enabled = !!s.notif.enabled;
       }
       if (+s.savedAt) st.savedAt = +s.savedAt;
+      if (s.readingMode === "book" || s.readingMode === "streams") st.readingMode = s.readingMode;
+      if (typeof s.focusBook === "string" && bookByName(s.focusBook)) st.focusBook = s.focusBook;
       return st;
     } catch (e) { return defaultState(); }
   }
@@ -306,6 +310,8 @@
     }
     if (+obj.savedAt) st.savedAt = +obj.savedAt;
     if (!st.savedAt) st.savedAt = Date.now();
+    if (obj.readingMode === "book" || obj.readingMode === "streams") st.readingMode = obj.readingMode;
+    if (typeof obj.focusBook === "string" && bookByName(obj.focusBook)) st.focusBook = obj.focusBook;
     return st;
   }
   // True once this device has logged anything. A brand-new install (Safari
@@ -569,6 +575,117 @@
       }
     }
     return null;
+  }
+  // ---------- Single-book focus helpers ----------
+  function readingMode() { return state.readingMode === "book" ? "book" : "streams"; }
+  function bookByName(name) {
+    for (var i = 0; i < SEED.books.length; i++) {
+      if (SEED.books[i].name === name) return SEED.books[i];
+    }
+    return null;
+  }
+  function bookKind(b) {
+    return esc(b.testament) + " · " + esc(genreKey(b));
+  }
+  // First book with chapters left, scanning canonically from just after
+  // `afterName` (wrapping round). Null once everything is read.
+  function nextUnreadBook(afterName) {
+    var n = SEED.books.length, start = 0;
+    if (afterName) {
+      for (var i = 0; i < n; i++) {
+        if (SEED.books[i].name === afterName) { start = i + 1; break; }
+      }
+    }
+    for (var k = 0; k < n; k++) {
+      var b = SEED.books[(start + k) % n];
+      if (bookStats(b.name).next !== -1) return b;
+    }
+    return null;
+  }
+  // Auto-pick the book you're actually reading through: the in-progress book
+  // with the most chapters read, latest-read breaking ties. A single chapter
+  // looked up elsewhere (church, a quick search) loses to real progress.
+  function autoFocusBook() {
+    var cands = inProgressBooks();
+    if (!cands.length) return nextUnreadBook(null);
+    var best = cands[0], bestStats = bookStats(best.name);
+    for (var i = 1; i < cands.length; i++) {
+      var s = bookStats(cands[i].name);
+      if (s.read > bestStats.read ||
+          (s.read === bestStats.read && (state.bookLast[cands[i].name] || 0) > (state.bookLast[best.name] || 0))) {
+        best = cands[i]; bestStats = s;
+      }
+    }
+    return best;
+  }
+  // What single-book mode should feature: {book} while there's a book to read,
+  // or {finished} when the pinned focus book has just been completed.
+  function focusState() {
+    if (state.focusBook) {
+      var b = bookByName(state.focusBook);
+      if (b) {
+        if (bookStats(b.name).next !== -1) return { book: b, finished: null };
+        return { book: null, finished: b };
+      }
+    }
+    return { book: autoFocusBook(), finished: null };
+  }
+  // Unread chapters from `startName` onward in canonical order — the reading
+  // order for a single-book plan: finish this book, then the next.
+  function bookQueueFrom(startName) {
+    var out = [], started = false;
+    for (var i = 0; i < SEED.books.length; i++) {
+      var name = SEED.books[i].name;
+      if (!started) {
+        if (name === startName) started = true;
+        else continue;
+      }
+      var arr = state.read[name];
+      if (!arr) continue;
+      for (var c = 0; c < arr.length; c++) {
+        if (!arr[c]) out.push({ book: name, chapter: c + 1 });
+      }
+    }
+    return out;
+  }
+  function bookPortion(perDay) {
+    var fs = focusState();
+    var start = fs.book;
+    if (!start && fs.finished) start = nextUnreadBook(fs.finished.name);
+    if (!start) start = nextUnreadBook(null);
+    if (!start) return [];
+    return bookQueueFrom(start.name).slice(0, perDay);
+  }
+  // Other in-progress books offered as "switch focus" chips underneath the
+  // single-book hero — the easy way back after a look-up elsewhere.
+  function focusChipBooks(activeName) {
+    return inProgressBooks().filter(function (b) { return b.name !== activeName; }).slice(0, 4);
+  }
+  function focusChipId(name) { return "focusChip" + String(name).replace(/[^A-Za-z0-9]/g, ""); }
+  function focusChipsHtml(activeName) {
+    var list = focusChipBooks(activeName);
+    if (!list.length) return "";
+    var chips = list.map(function (b) {
+      var s = bookStats(b.name);
+      var when = state.bookLast[b.name];
+      return '<button class="resume-chip" id="' + focusChipId(b.name) + '" data-focus-book="' + esc(b.name) + '"' +
+        ' title="Switch focus to ' + esc(b.name) + " at chapter " + s.next + '">' +
+        esc(b.name) + " " + s.next + " <small>· " + s.read + "/" + s.total +
+        (when ? " · " + relTime(when) : "") + "</small></button>";
+    }).join("");
+    return '<div class="resume-block focus-switch"><div class="resume-label">Also in progress <span>switch focus</span></div>' +
+      '<div class="resume-row">' + chips + "</div></div>";
+  }
+  function wireFocusChips(activeName) {
+    focusChipBooks(activeName).forEach(function (b) {
+      var chip = $(focusChipId(b.name));
+      if (!chip) return;
+      chip.addEventListener("click", function () {
+        state.focusBook = b.name;
+        save();
+        render();
+      });
+    });
   }
   var WISDOM_BOOKS = ["Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon"];
   var GENRE_ORDER = ["Pentateuch", "History", "Poetry", "Major", "Minor", "Gospels",
@@ -949,6 +1066,7 @@
       return;
     }
     var fresh = all.read === 0;
+    if (readingMode() === "book") { renderBookHero(el, all); return; }
     // "Up next" is the three streams: the next chapter from the Old Testament,
     // the New Testament and Psalms & Wisdom — the same picks as the daily
     // portion, shown at the top so there is one answer to "what's next".
@@ -1021,6 +1139,85 @@
         if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
+  }
+
+  // Single-book focus hero: one book, its genre, where you left off and a
+  // chapter-by-chapter progress grid. A pinned focus book (state.focusBook)
+  // means a one-off look-up elsewhere never steals the hero; other in-progress
+  // books sit underneath as "switch focus" chips.
+  function renderBookHero(el, all) {
+    var fs = focusState();
+    var fresh = all.read === 0;
+    if (fs.finished) {
+      var fin = fs.finished, fstats = bookStats(fin.name);
+      var nb = nextUnreadBook(fin.name);
+      var nextHtml = "";
+      if (nb) {
+        var ns = bookStats(nb.name);
+        var nch = ns.next === -1 ? 1 : ns.next;
+        nextHtml = '<div class="focus-next">' +
+          '<div class="focus-next-label">Up next</div>' +
+          '<div class="focus-next-book">' + esc(nb.name) + " " + nch + "</div>" +
+          '<div class="focus-next-sub">' + bookKind(nb) + " · " + ns.read + " of " + ns.total + " chapters read</div>" +
+          '<div class="focus-actions">' +
+          '<button class="btn primary small" id="heroNextBook">Focus ' + esc(nb.name) + "</button>" +
+          '<a class="link-btn" href="' + chapterUrl(nb.name, nch) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
+          "</div></div>";
+      }
+      el.innerHTML =
+        '<div class="hero-eyebrow">Single book focus</div>' +
+        '<h2 class="focus-title done">✓ ' + esc(fin.name) + " complete</h2>" +
+        '<p class="hero-sub">' + fstats.total + " of " + fstats.total + " chapters — finished 🎉</p>" +
+        nextHtml +
+        focusChipsHtml(null);
+      var nextBtn = $("heroNextBook");
+      if (nextBtn && nb) nextBtn.addEventListener("click", function () {
+        state.focusBook = nb.name;
+        save();
+        render();
+      });
+      wireFocusChips(null);
+      return;
+    }
+    var book = fs.book;
+    if (!book) return; // all read — handled by the global finished hero
+    var s = bookStats(book.name);
+    var next = s.next;
+    var last = state.bookLast[book.name];
+    var cells = "";
+    for (var i = 1; i <= s.total; i++) {
+      var on = !!state.read[book.name][i - 1];
+      var cls = i === next ? " next" : on ? " read" : "";
+      var what = i === next ? "next up" : on ? "read" : "not read";
+      cells += '<span class="focus-ch' + cls + '" title="' + esc(book.name) + " " + i + " — " + what + '">' + i + "</span>";
+    }
+    el.innerHTML =
+      '<div class="hero-eyebrow">Single book focus</div>' +
+      '<div class="focus-top">' +
+        "<div>" +
+          '<h2 class="focus-title">' + esc(book.name) + ' <span class="focus-num">' + next + "</span></h2>" +
+          '<p class="focus-sub">' + bookKind(book) + (last ? " · last read " + relTime(last) : "") + "</p>" +
+        "</div>" +
+        '<div class="focus-actions">' +
+          '<button class="btn primary small" id="heroMark0">Mark read ✓</button>' +
+          '<a class="link-btn" href="' + chapterUrl(book.name, next) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
+        "</div>" +
+      "</div>" +
+      '<div class="focus-progress">' +
+        '<div class="focus-bar"><div class="focus-bar-fill" style="width:' + (s.pct * 100).toFixed(1) + '%"></div></div>' +
+        '<div class="focus-count"><strong>' + s.read + "</strong> of " + s.total + " chapters · " + fmtPct(s.pct) + "</div>" +
+      "</div>" +
+      '<div class="focus-chapters" role="img" aria-label="' +
+        esc(book.name + " chapter progress: " + s.read + " of " + s.total + " read, next up chapter " + next) + '">' +
+        cells + "</div>" +
+      '<p class="focus-legend">' + (fresh ? "Start with chapter " + next + ". " : "") +
+        "Each square is a chapter: green = read, gold outline = next up.</p>" +
+      focusChipsHtml(book.name);
+    var mark = $("heroMark0");
+    if (mark) mark.addEventListener("click", function () {
+      logAndToggle(book.name, next, true);
+    });
+    wireFocusChips(book.name);
   }
 
   function renderDashboard() {
@@ -1139,7 +1336,8 @@
       html += pace >= perDay
         ? '<p><span class="plan-track">On track — your 7-day pace is ' + paceTxt + "/day ✓</span></p>"
         : '<p><span class="plan-track behind">Behind pace — your 7-day average is ' + paceTxt + "/day</span></p>";
-      var portion = streamPortion(perDay);
+      var bookMode = readingMode() === "book";
+      var portion = bookMode ? bookPortion(perDay) : streamPortion(perDay);
       var shown = portion.slice(0, 30);
       html += '<ul class="portion-list">' + shown.map(function (p) {
         return '<li><input type="checkbox" data-portion-book="' + esc(p.book) + '" data-portion-ch="' + p.chapter + '"' +
@@ -1148,8 +1346,11 @@
           '<a class="link-btn" href="' + chapterUrl(p.book, p.chapter) + '" target="_blank" rel="noopener">Open ↗</a></li>';
       }).join("") + "</ul>";
       html += portion.length > shown.length
-        ? '<p class="plan-sub">Today\'s portion is ' + portion.length + " chapters — showing the first " + shown.length + " by stream.</p>"
-        : '<p class="plan-sub">Today\'s portion — one chapter from each open stream in turn. Checking one marks it read.</p>';
+        ? '<p class="plan-sub">Today\'s portion is ' + portion.length + " chapters — showing the first " + shown.length +
+          (bookMode ? " in order." : " by stream.") + "</p>"
+        : '<p class="plan-sub">' + (bookMode
+          ? "Today's portion — the next chapters in reading order, continuing through the Bible. Checking one marks it read."
+          : "Today's portion — one chapter from each open stream in turn. Checking one marks it read.") + "</p>";
     }
     el.innerHTML = html;
     var di = $("planDate");
@@ -1398,6 +1599,33 @@
     var sel = $("translationSelect");
     if (sel.options.length) sel.value = state.translation;
   }
+  function syncPlanMode() {
+    var isBook = readingMode() === "book";
+    var a = $("planModeStreams"), b = $("planModeBook"), hint = $("planModeHint");
+    if (a) { a.classList.toggle("active", !isBook); a.setAttribute("aria-pressed", String(!isBook)); }
+    if (b) { b.classList.toggle("active", isBook); b.setAttribute("aria-pressed", String(isBook)); }
+    if (hint) hint.textContent = isBook
+      ? "Follow one book at a time: the hero shows where you left off, the book's genre and how far through it you are. One-off look-ups elsewhere won't move it — switch books underneath the hero."
+      : "The hero and today's portion show the next chapter from each of three streams: Old Testament, New Testament, and Psalms & Wisdom.";
+  }
+  function setReadingMode(mode) {
+    var next = mode === "book" ? "book" : "streams";
+    if (readingMode() === next) { syncPlanMode(); return; }
+    state.readingMode = next;
+    if (next === "book") {
+      // Pin the focus book now, so a random chapter marked elsewhere later
+      // can't steal the hero — the auto-pick is based on real progress.
+      var cur = state.focusBook ? bookByName(state.focusBook) : null;
+      var curOpen = cur && bookStats(cur.name).next !== -1;
+      if (!curOpen) {
+        var pick = autoFocusBook();
+        state.focusBook = pick ? pick.name : null;
+      }
+    }
+    save();
+    syncPlanMode();
+    render();
+  }
   function syncFilterInputs() {
     $("searchInput").value = filters.q;
     document.querySelectorAll("[data-testament]").forEach(function (b) {
@@ -1462,6 +1690,12 @@
     }).join("");
     sel.addEventListener("change", function () { state.translation = sel.value; save(); render(); });
 
+    // Reading plan style: three streams vs single-book focus
+    var pmStreams = $("planModeStreams"), pmBook = $("planModeBook");
+    if (pmStreams) pmStreams.addEventListener("click", function () { setReadingMode("streams"); });
+    if (pmBook) pmBook.addEventListener("click", function () { setReadingMode("book"); });
+    syncPlanMode();
+
     // Genre filter
     var genres = [];
     SEED.books.forEach(function (b) { if (b.classification && genres.indexOf(b.classification) === -1) genres.push(b.classification); });
@@ -1515,7 +1749,7 @@
 
     // Export / import / reset
     $("exportBtn").addEventListener("click", function () {
-      var payload = { app: "bible-tracker", version: 3, exportedAt: new Date().toISOString(), translation: state.translation, read: state.read, history: state.history, days: state.days, bookLast: state.bookLast, plan: state.plan, notes: state.notes, notif: { enabled: state.notif.enabled, time: state.notif.time } };
+      var payload = { app: "bible-tracker", version: 3, exportedAt: new Date().toISOString(), translation: state.translation, read: state.read, history: state.history, days: state.days, bookLast: state.bookLast, plan: state.plan, readingMode: state.readingMode, focusBook: state.focusBook, notes: state.notes, notif: { enabled: state.notif.enabled, time: state.notif.time } };
       var blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1557,6 +1791,8 @@
           }
           if (typeof data.translation === "string" && validTranslation(data.translation)) state.translation = data.translation;
           if (data.plan && (data.plan.target === null || typeof data.plan.target === "string")) state.plan = { target: data.plan.target || null };
+          state.readingMode = data.readingMode === "book" ? "book" : "streams";
+          state.focusBook = (typeof data.focusBook === "string" && bookByName(data.focusBook)) ? data.focusBook : null;
           if (data.notes && typeof data.notes === "object") {
             state.notes = {};
             Object.keys(data.notes).forEach(function (k) {
@@ -1568,7 +1804,7 @@
             if (typeof data.notif.time === "string") state.notif.time = data.notif.time;
             state.notif.enabled = false; // never auto-enable reminders from a file
           }
-          save(); syncTranslationSelect(); render();
+          save(); syncTranslationSelect(); syncPlanMode(); render();
           alert("Progress imported ✓");
         } catch (err) { alert("Could not import that file."); }
         e.target.value = "";
@@ -1581,7 +1817,7 @@
       state = defaultState();
       try { localStorage.removeItem(STORE_KEY); } catch (e) {}
       filters = { q: "", testament: "all", status: "all", genre: "all", sort: "canonical" };
-      syncFilterInputs(); syncTranslationSelect(); syncNotif();
+      syncFilterInputs(); syncTranslationSelect(); syncPlanMode(); syncNotif();
       render();
     });
     // Cloud sync controls

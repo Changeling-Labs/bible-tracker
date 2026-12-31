@@ -64,9 +64,18 @@ regardless.
   legend, gold outline on today), a cumulative progress chart with chapter
   gridlines and date ticks, the full timestamped log, and an optional daily
   streak reminder (fires while the app is open).
+- **Reading plan style (Settings)** — **Three streams** (the default: hero and
+  today's portion pick the next chapter from OT, NT and Psalms & Wisdom) or
+  **Single book focus**: the hero follows one book at a time — where you left
+  off, its testament and genre, a chapter-by-chapter progress grid — and
+  today's portion reads that book in order, then the next unread one. The focus
+  book is pinned so a one-off look-up elsewhere doesn't steal it; other
+  in-progress books appear as switch-focus chips beneath the hero, and
+  finishing a book celebrates it and suggests the next unread book.
 - **Finish-by-date plan** — pick a target date for a daily chapters/day
   number, an on-track/behind verdict from your 7-day pace, and a checkable
-  "today's portion" list drawn one chapter at a time from each open stream.
+  "today's portion" list (one chapter from each open stream in Three streams,
+  or the next chapters in reading order in Single book focus).
 - **Progress by genre** — 12 bars (Pentateuch → Minor Prophets → Gospels →
   Prison letters…) from the spreadsheet's own classifications.
 - **Chapter notes & stars** — per-book ✎ Notes panels; noted chapters get

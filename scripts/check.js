@@ -324,6 +324,7 @@ ok("notes preserved", legacy.html("bookGrid").indexOf("Notes (1)") !== -1, legac
 legacy.click("heroMark0"); // any save writes the derived tallies
 var legacySave = legacy.state();
 eq("tallies derived on save", Object.keys(legacySave.days).length, 2);
+eq("old stores default to three streams", legacySave.readingMode, "streams");
 ok("today's counts derived", legacySave.days[localDayKey(Date.now())] >= 3, JSON.stringify(legacySave.days));
 
 // ---------- 6. stats survive past the history cap ----------
@@ -544,6 +545,89 @@ eq("portion skips a completed OT stream", portionNames(portionBoot(noOt, 100)), 
 // One chapter left: the portion is just that chapter.
 var pOne = boot({ read: readMapExcept(["Psalms", 150]), history: [], translation: "NKJV", plan: { target: planTarget(300) }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
 eq("a lone leftover is the whole portion", portionNames(pOne), "Psalms 150");
+
+// ---------- 7c. single-book focus mode ----------
+section("single-book focus");
+function focusStore(extra) {
+  var base = { history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() };
+  Object.keys(extra || {}).forEach(function (k) { base[k] = extra[k]; });
+  return base;
+}
+function allFalse() {
+  var read = {};
+  SEED.books.forEach(function (b) { read[b.name] = new Array(b.chapters).fill(false); });
+  return read;
+}
+// Turning the setting on from a brand-new tracker pins Genesis and swaps the
+// three-stream triptych for the single-book hero.
+var focusFresh = boot(null);
+focusFresh.click("planModeBook");
+var ff = focusFresh.state();
+eq("toggle saves single-book mode", ff.readingMode, "book");
+eq("fresh single-book focus starts at Genesis", ff.focusBook, "Genesis");
+var ffHtml = focusFresh.html("heroSection");
+ok("hero is single-book focus, not streams", ffHtml.indexOf("Single book focus") !== -1 && ffHtml.indexOf("hero-picks") === -1);
+ok("hero shows the book and where you left off", ffHtml.indexOf("Genesis") !== -1 && ffHtml.indexOf('<span class="focus-num">1</span>') !== -1);
+ok("hero shows what kind of book it is", ffHtml.indexOf("Old Testament · Pentateuch") !== -1);
+ok("hero has a progress bar and a chapter per square", ffHtml.indexOf("focus-bar") !== -1 && (ffHtml.match(/class="focus-ch[ "]/g) || []).length === 50);
+focusFresh.click("heroMark0");
+ok("marking read advances the focused book", focusFresh.state().read.Genesis[0] === true && focusFresh.html("heroSection").indexOf('<span class="focus-num">2</span>') !== -1);
+
+// Auto-pick follows real progress, not the most recent look-up: 5 chapters of
+// Genesis beats a single chapter of Matthew even though Matthew was read later.
+var autoRead = allFalse();
+for (var ac = 0; ac < 5; ac++) autoRead.Genesis[ac] = true;
+autoRead.Matthew[0] = true;
+var autoApp = boot(focusStore({
+  read: autoRead,
+  bookLast: { Genesis: Date.now() - 864e5, Matthew: Date.now() },
+  readingMode: "book"
+}));
+var autoHtml = autoApp.html("heroSection");
+ok("auto focus follows real progress, not the latest lookup",
+  autoHtml.indexOf('<span class="focus-num">6</span>') !== -1 && autoHtml.indexOf('<span class="focus-num">2</span>') === -1, autoHtml.slice(0, 200));
+// A one-off look-up in another book must not steal the hero; it shows up as a
+// "switch focus" chip instead.
+autoApp.__bt.logAndToggle("John", 3, true);
+var afterLookup = autoApp.html("heroSection");
+ok("random lookup does not steal focus", afterLookup.indexOf('<span class="focus-num">6</span>') !== -1 && autoApp.state().focusBook == null);
+ok("lookup book appears as a switch-focus chip", afterLookup.indexOf('data-focus-book="John"') !== -1);
+autoApp.click("focusChipJohn"); // John is the most recently touched
+eq("chip switches focus", autoApp.state().focusBook, "John");
+ok("hero follows the switched book", autoApp.html("heroSection").indexOf("John") !== -1);
+ok("the previous focus is one chip away", autoApp.html("heroSection").indexOf('data-focus-book="Genesis"') !== -1);
+autoApp.click("focusChipGenesis"); // the way back to the book actually being read
+eq("chip switches back to the main book", autoApp.state().focusBook, "Genesis");
+autoApp.click("planModeStreams");
+eq("toggle back to streams saves the mode", autoApp.state().readingMode, "streams");
+ok("streams hero is the triptych again", autoApp.html("heroSection").indexOf("hero-picks") !== -1);
+
+// Completing the focused book celebrates it and offers the next unread book.
+var doneRead = allFalse();
+for (var gc = 0; gc < SEED.books[0].chapters; gc++) doneRead.Genesis[gc] = true;
+var doneApp = boot(focusStore({
+  read: doneRead, bookLast: { Genesis: Date.now() }, readingMode: "book", focusBook: "Genesis"
+}));
+var doneHtml = doneApp.html("heroSection");
+ok("completed focus book celebrates and suggests the next book",
+  doneHtml.indexOf("Genesis complete") !== -1 && doneHtml.indexOf("Exodus 1") !== -1 && doneHtml.indexOf('id="heroNextBook"') !== -1);
+doneApp.click("heroNextBook");
+eq("start next book switches focus", doneApp.state().focusBook, "Exodus");
+ok("hero is now Exodus 1", doneApp.html("heroSection").indexOf('Exodus <span class="focus-num">1</span>') !== -1);
+
+// The finish-by-date portion follows the same mode: one book in order, then
+// the next, instead of one chapter per stream.
+var pBook = boot(focusStore({
+  read: allFalse(), readingMode: "book", focusBook: "Genesis", plan: { target: planTarget(300) }
+}));
+eq("single-book portion reads straight through the book", portionNames(pBook), "Genesis 1, Genesis 2, Genesis 3, Genesis 4");
+ok("plan copy says it reads in order", pBook.html("planCard").indexOf("reading order") !== -1);
+var genReadMap = allFalse();
+SEED.books.forEach(function (b) { if (b.name === "Genesis") genReadMap[b.name] = new Array(b.chapters).fill(true); });
+var pAfter = boot(focusStore({
+  read: genReadMap, readingMode: "book", focusBook: "Genesis", plan: { target: planTarget(300) }
+}));
+eq("portion continues into the next book after finishing", portionNames(pAfter), "Exodus 1, Exodus 2, Exodus 3, Exodus 4");
 
 // ---------- 8. cloud sync (mocked) ----------
 // A minimal stand-in for the Supabase client: just enough auth + table
