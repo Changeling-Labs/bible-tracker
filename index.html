@@ -40,36 +40,44 @@
   <div class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings-head">
       <h2 id="settingsTitle">Settings</h2>
-      <button id="settingsClose" class="btn ghost small" aria-label="Close settings">✕</button>
+      <button id="settingsClose" class="btn ghost small settings-close" aria-label="Close settings">✕</button>
     </div>
-    <label class="translation-picker">
-      <span>Bible.com translation</span>
-      <select id="translationSelect" aria-label="Bible.com translation"></select>
-    </label>
-    <p class="hint">Every chapter link opens on Bible.com in this translation.</p>
-    <div class="plan-mode">
-      <span class="plan-mode-label">Reading plan</span>
-      <div class="segmented" role="group" aria-label="Reading plan style">
-        <button type="button" id="planModeStreams" class="active" aria-pressed="true">Three streams</button>
-        <button type="button" id="planModeBook" aria-pressed="false">Single book focus</button>
-      </div>
-      <p class="hint" id="planModeHint"></p>
-    </div>
-    <div class="settings-row">
-      <button id="exportBtn" class="btn ghost" title="Download your progress as JSON">Export</button>
-      <button id="importBtn" class="btn ghost" title="Restore progress from a JSON file">Import</button>
-      <input type="file" id="importFile" accept="application/json" hidden />
-      <button id="resetBtn" class="btn danger-ghost" title="Clear all progress">Reset</button>
-    </div>
-    <p class="hint" id="backupStatus"></p>
-    <p class="hint">Progress auto-saves in this browser. Export a backup after big reading sessions.</p>
-    <p class="hint" id="versionStatus"></p>
 
-    <div class="sync-section">
-      <h3>Cloud sync (Supabase)</h3>
+    <section class="settings-section">
+      <h3 class="settings-section-title">Bible &amp; reading</h3>
+      <label class="setting-field translation-picker">
+        <span class="setting-label">Bible.com translation</span>
+        <select id="translationSelect" aria-label="Bible.com translation"></select>
+      </label>
+      <p class="hint">Every chapter link opens on Bible.com in this translation.</p>
+
+      <div class="plan-mode setting-field">
+        <span class="setting-label">Reading plan</span>
+        <div class="segmented" role="group" aria-label="Reading plan style">
+          <button type="button" id="planModeStreams" class="active" aria-pressed="true">Three streams</button>
+          <button type="button" id="planModeBook" aria-pressed="false">Single book focus</button>
+        </div>
+        <p class="hint" id="planModeHint"></p>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h3 class="settings-section-title">Backup</h3>
+      <div class="settings-row">
+        <button id="exportBtn" class="btn ghost" title="Download your progress as JSON">Export</button>
+        <button id="importBtn" class="btn ghost" title="Restore progress from a JSON file">Import</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+        <button id="resetBtn" class="btn danger-ghost" title="Clear all progress">Reset</button>
+      </div>
+      <p class="hint" id="backupStatus"></p>
+      <p class="hint">Progress saves automatically in this browser — export a backup now and then.</p>
+    </section>
+
+    <section class="settings-section sync-section">
+      <h3 class="settings-section-title">Cloud sync</h3>
       <p class="hint" id="syncIntro">Sign in to sync progress across devices. We'll email you a sign-in code — it works here, even in the installed app.</p>
       <div id="syncStatus" class="sync-status">Not signed in.</div>
-      <div id="syncSigninRow">
+      <div id="syncSigninRow" class="sync-block">
         <div class="settings-row">
           <input type="email" id="syncEmail" placeholder="you@example.com" autocomplete="email" aria-label="Email for sign-in code" />
           <button id="syncSendLink" class="btn ghost small">Send code</button>
@@ -83,13 +91,15 @@
         <button id="syncNowBtn" class="btn primary small">Sync now</button>
         <button id="syncSignOutBtn" class="btn ghost small">Sign out</button>
       </div>
-      <label class="reminder-toggle">
+      <label class="reminder-toggle" id="syncAutoRow">
         <input type="checkbox" id="syncAuto" />
         <span>Auto-sync on changes</span>
       </label>
       <p class="hint" id="syncDetail"></p>
       <button id="syncResetCloud" class="btn danger-ghost small">Reset cloud to match this device</button>
-    </div>
+    </section>
+
+    <p class="hint settings-version" id="versionStatus"></p>
   </div>
 </div>
 

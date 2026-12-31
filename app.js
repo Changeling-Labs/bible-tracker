@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.12";
+  var APP_VERSION = "1.1.13";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -424,7 +424,7 @@
     getSession().then(function (session) {
       var signedIn = !!session;
       el.textContent = signedIn
-        ? "✓ Signed in as " + (session.user.email || session.user.id)
+        ? "Signed in as " + (session.user.email || session.user.id)
         : "Not signed in.";
       if (el.classList && el.classList.toggle) el.classList.toggle("signed-in", signedIn);
       // Signed in: hide the email/magic-link controls. Signed out: hide the
@@ -433,6 +433,8 @@
       if (signinRow) signinRow.hidden = signedIn;
       var actionsRow = document.getElementById("syncActionsRow");
       if (actionsRow) actionsRow.hidden = !signedIn;
+      var autoRow = document.getElementById("syncAutoRow");
+      if (autoRow) autoRow.hidden = !signedIn;
       var resetBtn = document.getElementById("syncResetCloud");
       if (resetBtn) resetBtn.hidden = !signedIn;
       var intro = document.getElementById("syncIntro");
@@ -453,7 +455,7 @@
         var parts = [];
         if (lastSyncAt) parts.push("Last sync " + relTime(Date.parse(lastSyncAt)));
         if (lastError) parts.push("Error: " + lastError);
-        if (!parts.length) parts.push("No sync yet.");
+        if (!parts.length && signedIn) parts.push("No sync yet.");
         detail.textContent = parts.join(" · ");
       }
     }).catch(function () {});
