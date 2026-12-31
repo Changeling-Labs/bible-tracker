@@ -60,9 +60,10 @@ regardless.
   your streak and pace estimate grow as you read. Stats are kept as permanent
   per-day tallies, so years of reading can't fall off the end of the log.
 - **Streak & history section** — 🔥 current day-streak with all-time best,
-  a 26-week activity heatmap, a cumulative progress chart, the full
-  timestamped log, and an optional daily streak reminder (fires while the
-  app is open).
+  a 26-week calendar heatmap (weekday rows, month labels, chapters-per-day
+  legend, gold outline on today), a cumulative progress chart with chapter
+  gridlines and date ticks, the full timestamped log, and an optional daily
+  streak reminder (fires while the app is open).
 - **Finish-by-date plan** — pick a target date for a daily chapters/day
   number, an on-track/behind verdict from your 7-day pace, and a checkable
   "today's portion" list drawn one chapter at a time from each open stream.

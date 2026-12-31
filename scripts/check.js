@@ -334,6 +334,12 @@ var streakDays = parseInt(busy.text("streak"), 10);
 ok("streak covers the whole run (" + streakDays + " days)", streakDays >= DAYS - 1, "expected ~" + DAYS);
 ok("best streak matches", busy.text("streakLabel").indexOf("best " + streakDays) !== -1, busy.text("streakLabel"));
 ok("heatmap keeps the early weeks", busy.text("recentHint").indexOf(DAYS + " reading days") === 0, busy.text("recentHint"));
+var sb = busy.html("streakBlock");
+ok("heatmap labels weekdays and months", sb.indexOf('class="hm-dow"') !== -1 && sb.indexOf('class="hm-month"') !== -1);
+ok("heatmap legend defines the green levels", sb.indexOf("Chapters per day") !== -1 && (sb.match(/hm-swatch l/g) || []).length === 4);
+ok("chart has a labelled y axis and gridlines", sb.indexOf('class="cum-y"') !== -1 && (sb.match(/cum-grid/g) || []).length >= 3);
+ok("chart has date ticks on the x axis", (sb.match(/<span style="left:/g) || []).length >= 2);
+ok("chart caption names the totals", sb.indexOf("700 chapters over 175 reading days") !== -1);
 var emptyCells = (busy.html("streakBlock").match(/day-cell l0/g) || []).length;
 ok("only the pre-reading days are blank (" + emptyCells + ")", emptyCells <= 7, "a 26-week grid is 182 cells");
 var busyErr = null;
@@ -346,6 +352,23 @@ if (!busyErr) {
   ok("totals still intact", Object.keys(busySave.days).reduce(function (n, k) { return n + busySave.days[k]; }, 0) >= DAYS * PER_DAY, "sum of day counts");
   ok("chart covers every reading day", busy.html("streakBlock").indexOf(DAYS + " reading days") !== -1);
 }
+
+// A gap between reading days must draw flat (a cumulative step), not a slow
+// ramp across the days off.
+section("cumulative chart with gaps");
+var noonToday = new Date();
+noonToday.setHours(12, 0, 0, 0);
+var sparseDays = {};
+sparseDays[localDayKey(noonToday.getTime() - 10 * 864e5)] = 5;
+sparseDays[localDayKey(noonToday.getTime() - 2 * 864e5)] = 3;
+var sparse = boot({ read: {}, history: [], days: sparseDays, bookLast: {}, translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
+var sparseBlock = sparse.html("streakBlock");
+var sparseLine = (sparseBlock.match(/class="cum-line" d="([^"]+)"/) || [])[1] || "";
+// M + two vertical jumps (2 L each) + closing horizontal to today = 5 L commands
+// for 2 reading days; straight lines between reading days would only use 3.
+var segs = sparseLine.split(" L").length - 1;
+ok("two reading days make a stepped line (" + segs + " segments)", segs === 5, sparseLine.slice(0, 120));
+ok("caption counts both readings", sparseBlock.indexOf("8 chapters over 2 reading days") !== -1);
 
 // ---------- 7. bulk marking + undo ----------
 section("bulk marking");
@@ -441,7 +464,7 @@ function readMapExcept(unread) {
 // report itself complete rather than serving a Psalm.
 var oneLeft = boot({ read: readMapExcept(["Psalms", 150]), history: [], translation: "NKJV", plan: { target: null }, notes: {}, notif: { enabled: false, time: "08:00", last: "" }, savedAt: Date.now() });
 var oneHtml = oneLeft.html("heroSection");
-eq("a leftover Psalm is offered by one stream, not two", (oneHtml.match(/stream-next">Psalms 150/g) || []).length, 1);
+eq("a leftover Psalm is offered by one stream, not two", (oneHtml.match(/pick-title">Psalms 150/g) || []).length, 1);
 eq("only the wisdom stream is still open", (oneHtml.match(/Stream complete/g) || []).length, 2);
 // All wisdom read, nothing else: the OT stream must start at Genesis 1 (not
 // Job) and the wisdom stream retires itself instead of borrowing from OT.
@@ -466,7 +489,7 @@ var mBoot = boot({ read: midMatt, history: [], bookLast: { Matthew: Date.now() }
 var mHtml = mBoot.html("heroSection");
 ok("NT stream picks up at Matthew 8", mHtml.indexOf("Matthew 8") !== -1);
 eq("exactly one stream is flagged continuing", (mHtml.match(/stream-flag/g) || []).length, 1);
-ok("continuing flag sits on the New Testament row", /stream-row current"><div class="stream-name">New Testament/.test(mHtml), mHtml.slice(0, 200));
+ok("continuing flag sits on the New Testament pick", /pick current"><div class="pick-head"><span class="pick-stream">New Testament/.test(mHtml), mHtml.slice(0, 300));
 ok("the other two streams are still suggested", mHtml.indexOf("Genesis 1") !== -1 && mHtml.indexOf("Job 1") !== -1);
 // Recently read: at most three in-progress books, newest first, with a label
 // saying what the chips are for.

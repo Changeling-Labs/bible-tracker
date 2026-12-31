@@ -9,7 +9,7 @@
   }
 
   var STORE_KEY = "bible-tracker-v1";
-  var APP_VERSION = "1.1.9";
+  var APP_VERSION = "1.1.11";
   var SYNC_CONFIG = {
     url: "https://yzvgkyljkcksbjufneuh.supabase.co",
     key: "sb_publishable_FUpaVGdWuIw-5_eoJeaccw_BOYk8lrk",
@@ -613,27 +613,157 @@
     Object.keys(state.notes).forEach(function (k) { if (k.indexOf(pre) === 0) n++; });
     return n;
   }
+  // One point per calendar day from the first reading day through today, with the
+  // running total carried over days off. A cumulative total is a step curve —
+  // flat between reading days, jumping on them. (Connecting only the reading
+  // days with straight lines drew a gentle climb across gaps, as if you'd read a
+  // little every day.)
   function cumulativeSeries() {
     var keys = Object.keys(state.days).filter(function (k) { return state.days[k] > 0; });
+    if (!keys.length) return { days: [], readingDays: 0, total: 0 };
     keys.sort(function (a, b) { return dayTs(a) - dayTs(b); });
-    var pts = [], n = 0;
-    keys.forEach(function (k) { n += state.days[k]; pts.push({ ts: dayTs(k), n: n }); });
-    return pts;
+    var d = new Date(dayTs(keys[0]));
+    d.setHours(12, 0, 0, 0);
+    var today = new Date();
+    today.setHours(12, 0, 0, 0);
+    var pts = [], n = 0, readingDays = 0;
+    while (d.getTime() <= today.getTime()) {
+      var add = state.days[dayKey(d.getTime())] || 0;
+      if (add > 0) readingDays++;
+      n += add;
+      pts.push({ ts: d.getTime(), n: n, add: add });
+      d.setDate(d.getDate() + 1);
+    }
+    return { days: pts, readingDays: readingDays, total: n };
   }
-  function cumulativeSvg(pts) {
-    var W = 520, H = 96, P = 8;
+  function niceStep(max) {
+    if (!(max > 0)) return 1;
+    var raw = max / 5;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var f = raw / mag;
+    var s = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
+    return Math.max(1, s * mag);
+  }
+  // Axis-labelled step chart of cumulative chapters by day. Tick labels are HTML
+  // around the SVG so their font size stays constant however the chart scales.
+  function cumulativeChart(series) {
+    var pts = series.days;
+    var W = 520, PW = 512, H = 120;
     var t0 = pts[0].ts, t1 = pts[pts.length - 1].ts;
     var span = Math.max(t1 - t0, 864e5);
-    var max = pts[pts.length - 1].n;
-    function X(ts) { return (P + (ts - t0) / span * (W - 2 * P)).toFixed(1); }
-    function Y(n) { return (H - P - (n / max) * (H - 2 * P)).toFixed(1); }
+    var step = niceStep(series.total);
+    var top = Math.ceil(series.total / step) * step;
+    function X(ts) { return ((ts - t0) / span * PW).toFixed(1); }
+    function Y(n) { return (H - (n / top) * H).toFixed(1); }
     var line = "M" + X(t0) + "," + Y(0);
-    pts.forEach(function (p) { line += " L" + X(p.ts) + "," + Y(p.n); });
+    var prevN = 0;
+    pts.forEach(function (p) {
+      if (!p.add) return;
+      var x = X(p.ts);
+      line += " L" + x + "," + Y(prevN) + " L" + x + "," + Y(p.n);
+      prevN = p.n;
+    });
+    line += " L" + X(t1) + "," + Y(prevN);
     var area = line + " L" + X(t1) + "," + Y(0) + " L" + X(t0) + "," + Y(0) + " Z";
-    return '<svg class="cumulative" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Cumulative chapters logged">' +
+
+    var grid = "", yLabels = "";
+    for (var v = 0; v <= top + 1e-9; v += step) {
+      var y = Y(v);
+      grid += '<line class="cum-grid' + (v === 0 ? " base" : "") + '" x1="0" x2="' + PW +
+        '" y1="' + y + '" y2="' + y + '"/>';
+      yLabels += '<span style="bottom:' + (v / top * 100).toFixed(2) + '%">' + v + "</span>";
+    }
+
+    var days = Math.round(span / 864e5) + 1;
+    var nT = days >= 150 ? 4 : days >= 30 ? 3 : 2;
+    var multiYear = new Date(t0).getFullYear() !== new Date(t1).getFullYear();
+    function fmt(ts) {
+      var d = new Date(ts);
+      if (multiYear || span > 300 * 864e5) {
+        return d.toLocaleDateString(undefined, { month: "short" }) + " ’" + String(d.getFullYear()).slice(-2);
+      }
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+    var xLabels = "";
+    for (var i = 0; i < nT; i++) {
+      var f = i / (nT - 1);
+      xLabels += '<span style="left:' + (f * PW / W * 100).toFixed(2) + '%">' + fmt(t0 + f * (t1 - t0)) + "</span>";
+    }
+
+    var svg = '<svg class="cumulative" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Cumulative chapters logged by day">' +
+      grid +
       '<path d="' + area + '" fill="rgba(61,220,132,0.15)"/>' +
-      '<path d="' + line + '" fill="none" stroke="#3ddc84" stroke-width="2"/>' +
-      '<circle cx="' + X(t1) + '" cy="' + Y(max) + '" r="3.5" fill="#3ddc84"/></svg>';
+      '<path class="cum-line" d="' + line + '" fill="none" stroke="#3ddc84" stroke-width="2"/>' +
+      '<circle cx="' + X(t1) + '" cy="' + Y(prevN) + '" r="3" fill="#3ddc84"/></svg>';
+
+    return '<div class="cum-chart">' +
+      '<div class="cum-y" aria-hidden="true">' + yLabels + "</div>" +
+      '<div class="cum-plot">' + svg + "</div>" +
+      '<div class="cum-x" aria-hidden="true">' + xLabels + "</div></div>" +
+      '<p class="heatmap-legend">Cumulative chapters logged in the app — ' + series.total + " chapters over " +
+      series.readingDays + " reading day" + (series.readingDays === 1 ? "" : "s") +
+      ". Steps up are reading days; flat stretches are days off.</p>";
+  }
+  // 26-week activity grid: columns are weeks (oldest left), rows are weekdays.
+  function heatmapHtml(counts) {
+    var WEEKS = 26;
+    var today = new Date();
+    today.setHours(12, 0, 0, 0);
+    var end = new Date(today.getTime());
+    end.setDate(end.getDate() + (6 - end.getDay())); // Saturday of this week
+    var start = new Date(end.getTime());
+    start.setDate(start.getDate() - (WEEKS * 7 - 1)); // Sunday, 25 weeks earlier
+    var cells = "", readingDays = 0, total = 0;
+    for (var w = 0; w < WEEKS; w++) {
+      for (var r = 0; r < 7; r++) {
+        var d = new Date(start.getTime());
+        d.setDate(d.getDate() + w * 7 + r);
+        var pos = "grid-column:" + (2 + w) + ";grid-row:" + (2 + r);
+        if (d.getTime() > today.getTime()) {
+          cells += '<div class="day-cell blank" style="' + pos + '"></div>';
+          continue;
+        }
+        var n = counts[dayKey(d.getTime())] || 0;
+        if (n > 0) { readingDays++; total += n; }
+        var lvl = n === 0 ? "l0" : n === 1 ? "l1" : n <= 3 ? "l2" : "l3";
+        var label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
+          (n ? " — " + n + " chapter" + (n === 1 ? "" : "s") : " — no reading logged");
+        cells += '<div class="day-cell ' + lvl + (d.getTime() === today.getTime() ? " today" : "") +
+          '" style="' + pos + '" title="' + label + '"></div>';
+      }
+    }
+    var dows = '<div class="hm-dow" style="grid-column:1;grid-row:3">Mon</div>' +
+      '<div class="hm-dow" style="grid-column:1;grid-row:5">Wed</div>' +
+      '<div class="hm-dow" style="grid-column:1;grid-row:7">Fri</div>';
+    // Month labels: one per run of week-columns whose Sunday falls in that month.
+    var runs = [], prevM = -1, prevY = -1, runFrom = 0;
+    for (var w2 = 0; w2 < WEEKS; w2++) {
+      var sd = new Date(start.getTime());
+      sd.setDate(start.getDate() + w2 * 7);
+      if (sd.getMonth() !== prevM || sd.getFullYear() !== prevY) {
+        if (prevM !== -1) runs.push({ y: prevY, m: prevM, from: runFrom, to: w2 - 1 });
+        prevM = sd.getMonth(); prevY = sd.getFullYear(); runFrom = w2;
+      }
+    }
+    runs.push({ y: prevY, m: prevM, from: runFrom, to: WEEKS - 1 });
+    var thisYear = today.getFullYear();
+    var months = runs.map(function (run) {
+      var name = new Date(run.y, run.m, 1).toLocaleDateString(undefined, { month: "short" });
+      if (run.y !== thisYear) name += " ’" + String(run.y).slice(-2);
+      return '<div class="hm-month" style="grid-column:' + (2 + run.from) + " / span " + (run.to - run.from + 1) +
+        ';grid-row:1">' + name + "</div>";
+    }).join("");
+    var aria = "Reading activity for the last 26 weeks: " + readingDays + " reading day" +
+      (readingDays === 1 ? "" : "s") + ", " + total + " chapter" + (total === 1 ? "" : "s") + " logged.";
+    return '<div class="hm-row">' +
+      '<div class="year-heatmap" role="img" aria-label="' + aria + '">' + months + dows + cells + "</div>" +
+      '<div class="hm-side"><p class="hm-title">Last 26 weeks</p>' +
+      '<p class="heatmap-legend hm-key"><span>Chapters per day:</span>' +
+      '<span class="hm-key-item"><i class="hm-swatch l0"></i>none</span>' +
+      '<span class="hm-key-item"><i class="hm-swatch l1"></i>1</span>' +
+      '<span class="hm-key-item"><i class="hm-swatch l2"></i>2–3</span>' +
+      '<span class="hm-key-item"><i class="hm-swatch l3"></i>4+</span></p>' +
+      '<p class="heatmap-legend hm-note">Each column is one week (Sun→Sat down the rows, oldest on the left); gold outline marks today.</p></div></div>';
   }
 
   // ---------- History / streak helpers ----------
@@ -827,27 +957,29 @@
       return s;
     });
     // The book most recently read from, while it's still in progress: its
-    // stream row is marked "continuing" so you can see at a glance which
-    // chapter carries on from what you just read.
+    // pick is marked "continuing" so you can see at a glance which chapter
+    // carries on from what you just read.
     var resume = inProgressBooks();
     var last = resume.length ? resume[0] : null;
     var lastNext = last ? bookStats(last.name).next : -1;
-    var rows = streams.map(function (s, i) {
+    var picks = streams.map(function (s, i) {
       var current = !!(s.next && last && s.next.book === last.name && s.next.chapter === lastNext);
       var body;
       if (s.next) {
-        body = '<span class="stream-next">' + esc(s.next.book) + " " + s.next.chapter + "</span>" +
-          (current ? '<span class="stream-flag" title="The book you were last reading">continuing</span>' : "") +
-          '<span class="stream-actions">' +
+        body = '<div class="pick-title">' + esc(s.next.book) + " " + s.next.chapter + "</div>" +
+          '<div class="pick-sub">' + esc(s.sub) + "</div>" +
+          '<div class="pick-actions">' +
           '<button class="btn primary small" id="heroMark' + i + '">Mark read ✓</button>' +
-          '<a class="btn ghost small" href="' + chapterUrl(s.next.book, s.next.chapter) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
-          "</span>";
+          '<a class="link-btn" href="' + chapterUrl(s.next.book, s.next.chapter) + '" target="_blank" rel="noopener">Read on Bible.com ↗</a>' +
+          "</div>";
       } else {
-        body = '<span class="stream-next done">✓ Stream complete</span>';
+        body = '<div class="pick-title done">✓ Stream complete</div>' +
+          '<div class="pick-sub">' + esc(s.sub) + "</div>";
       }
-      return '<div class="stream-row' + (current ? " current" : "") + '">' +
-        '<div class="stream-name">' + esc(s.name) + "<small>" + esc(s.sub) + "</small></div>" +
-        body + "</div>";
+      return '<div class="pick' + (current ? " current" : "") + '">' +
+        '<div class="pick-head"><span class="pick-stream">' + esc(s.name) + "</span>" +
+        (current ? '<span class="stream-flag" title="The book you were last reading">continuing</span>' : "") +
+        "</div>" + body + "</div>";
     }).join("");
     // Recently read: up to three started-but-unfinished books, most recent
     // first. The chapter shown is the next one to pick up in that book.
@@ -857,7 +989,7 @@
       return '<button class="resume-chip" data-resume="' + esc(b.name) + '"' +
         ' title="Pick up ' + esc(b.name) + " at chapter " + s.next +
         (when ? " — last read " + relTime(when) : "") + '">' +
-        esc(b.name) + " " + s.next + " <small>· next" +
+        esc(b.name) + " " + s.next + " <small>· up next" +
         (when ? " · " + relTime(when) : "") + "</small></button>";
     }).join("");
     // Nothing logged yet — a brand-new (or freshly reset) tracker. Say what
@@ -868,7 +1000,7 @@
         ? "Nothing marked read yet — 0 of " + all.total.toLocaleString() + " chapters. Here's where each stream starts — tick chapters off as you read; " +
           "progress saves in this browser, and Export / Import moves it between devices."
         : "The next chapter in each stream — read whichever you'd like next.") + "</p>" +
-      '<div class="hero-streams">' + rows + "</div>" +
+      '<div class="hero-picks">' + picks + "</div>" +
       (chips
         ? '<div class="resume-block"><div class="resume-label">Recently read <span>pick up where you left off</span></div>' +
           '<div class="resume-row">' + chips + "</div></div>"
@@ -1045,32 +1177,19 @@
     var block = $("streakBlock");
     var st = streak(), best = bestStreak(), counts = readsByDay();
 
-    // 26-week activity grid (oldest → today), oldest column first
-    var WEEKS = 26, CELLS = WEEKS * 7;
-    var cells = "";
-    var midday = new Date();
-    midday.setHours(12, 0, 0, 0);
-    for (var i = CELLS - 1; i >= 0; i--) {
-      var d = new Date(midday.getTime() - i * 864e5);
-      var n = counts[dayKey(d.getTime())] || 0;
-      var lvl = n === 0 ? "l0" : n === 1 ? "l1" : n <= 3 ? "l2" : "l3";
-      var label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
-        (n ? " — " + n + " chapter" + (n === 1 ? "" : "s") : " — no reading logged");
-      cells += '<div class="day-cell ' + lvl + (i === 0 ? " today" : "") + '" title="' + label + '"></div>';
-    }
-    var pts = cumulativeSeries();
-    var chart = pts.length > 1
-      ? cumulativeSvg(pts) + '<p class="heatmap-legend">Cumulative chapters logged in the app (' +
-        pts[pts.length - 1].n + " chapters over " + pts.length + " reading day" + (pts.length === 1 ? "" : "s") + ").</p>"
-      : "";
+    var series = cumulativeSeries();
+    var chart = series.readingDays > 1 ? cumulativeChart(series) : "";
     var fire = st > 0
       ? '<span class="streak-fire">🔥 ' + st + "-day streak</span>"
       : '<span class="streak-fire dim">No active streak yet</span>';
     block.innerHTML =
       '<div class="streak-line">' + fire +
       (best > 0 ? '<span class="streak-best">Best: ' + best + " day" + (best === 1 ? "" : "s") + "</span>" : "") + "</div>" +
-      '<div class="year-heatmap">' + cells + '</div><p class="heatmap-legend">Last 26 weeks — darker green means more chapters that day.</p>' +
-      chart;
+      heatmapHtml(counts) + chart;
+    // On narrow screens the 26-week grid scrolls sideways — start at the newest
+    // weeks (today) instead of 6 months ago.
+    var hm = block.querySelector ? block.querySelector(".year-heatmap") : null;
+    if (hm && hm.scrollWidth > hm.clientWidth) hm.scrollLeft = hm.scrollWidth;
 
     var daysRead = readingDayCount();
     if (!state.history.length) {
